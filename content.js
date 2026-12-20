@@ -7,8 +7,8 @@ const projects=[
 ['TaskMate','CarlosJChileS/taskmate','Node.js · PostgreSQL · Docker','Cloud deployment','Despliegue en la nube','I packaged a task manager with Docker Compose and improved its database schema and error logs. GitHub Actions deploys the app to Azure.','Empaqueté un gestor de tareas con Docker Compose y mejoré el esquema de datos y los registros de errores. GitHub Actions despliega la aplicación en Azure.']]
 const jobs=[
 ['Fábrica Manabita de Comercio','Aug 2026 – present','Ago 2026 – actualidad','Data entry & automation','Ingreso de datos y automatización','I automated repetitive calculations and form entry for shipping documents with JavaScript and Tampermonkey.','Automaticé cálculos repetitivos y el registro de datos de guías de remisión con JavaScript y Tampermonkey.'],
-['Law firm','May – Oct 2026','May – oct 2026','Developer & systems lead','Desarrollador y responsable de sistemas','I built a CRM for client records, cases, meetings and finances with React, TypeScript, Supabase and PostgreSQL.','Desarrollé un CRM para gestionar clientes, casos, reuniones y finanzas con React, TypeScript, Supabase y PostgreSQL.'],
-['DIIT · ULEAM','Feb – Jul 2026','Feb – jul 2026','Full-stack developer','Desarrollador full-stack','I developed university applications and REST APIs with C#, ASP.NET Core, Blazor Server and relational databases.','Desarrollé aplicaciones universitarias y API REST con C#, ASP.NET Core, Blazor Server y bases de datos relacionales.'],
+['Law firm','May 2026 – Oct 2026','May 2026 – oct 2026','Developer & systems lead','Desarrollador y responsable de sistemas','I built a CRM for client records, cases, meetings and finances with React, TypeScript, Supabase and PostgreSQL.','Desarrollé un CRM para gestionar clientes, casos, reuniones y finanzas con React, TypeScript, Supabase y PostgreSQL.'],
+['DIIT · ULEAM','Feb 2026 – Jul 2026','Feb 2026 – jul 2026','Full-stack developer','Desarrollador full-stack','I developed university applications and REST APIs with C#, ASP.NET Core, Blazor Server and relational databases.','Desarrollé aplicaciones universitarias y API REST con C#, ASP.NET Core, Blazor Server y bases de datos relacionales.'],
 ['METAPHONE','Jul 2025 – Jan 2026','Jul 2025 – ene 2026','WordPress developer','Desarrollador WordPress','I customized WordPress websites, structured content and implemented basic SEO.','Personalicé sitios WordPress, organicé contenidos y apliqué técnicas básicas de SEO.']]
 const es=new URLSearchParams(location.search).get('lang')==='es'
 const tr=(a,b)=>es?b:a
@@ -37,4 +37,18 @@ document.querySelectorAll('#projects h3').forEach((title,i)=>{
 const path=projects[i][1]
 title.insertAdjacentHTML('afterend',`<small>${path.startsWith('Carlos')?tr('Own repository','Repositorio propio'):tr('Team','Equipo')+' · '+path.split('/')[0]}</small>`)
 })
+}
+
+if(resume){
+ document.querySelector('#pdf').href='Carlos-Chile-'+tr('en','es')+'.pdf'
+ document.querySelectorAll('#jobs article').forEach((row,i)=>{
+  const [name,en,sp,a,b,c,d]=jobs[i]
+  row.innerHTML=`<h3>${tr(a,b)} | ${es&&name==='Law firm'?'Estudio jurídico':name}</h3><time>${tr(en,sp)}</time><p>${tr(c,d)}</p>`
+ })
+ document.querySelectorAll('#projects article').forEach(row=>{
+  const label=row.querySelector('small')
+  row.querySelector('h3').after(label.textContent+' | '+row.querySelector('.tech').textContent)
+  label.remove()
+  row.querySelector('.tech').remove()
+ })
 }
