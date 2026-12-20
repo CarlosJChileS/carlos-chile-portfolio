@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+html{background:#f8f7f1;color:#102e2a;font:16px Arial,sans-serif}
+body{width:min(88%,1240px);margin:auto}
+a,button{color:inherit;text-decoration:none;font-weight:600}
+a:hover,button:hover{color:#b8421b}
+header,nav,.brand,.actions,small{display:flex;align-items:center;gap:30px}
+header{height:90px;justify-content:space-between;border-bottom:1px solid #ccd4cd;font-size:15px}
+.brand{font-size:21px;letter-spacing:-1px;gap:12px}
+button,small,figcaption,.tech,time{font: bold 12px/1.6 Consolas,monospace;text-transform:uppercase;letter-spacing:1px;color:#14615a}
+button{background:none;border:none;cursor:pointer;font-size:14px}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:6vw 0 7vw}
+small{gap:11px}
+i{background:#16845d;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #d9eae0}
+h1{font-size:min(7.55vw,107px);letter-spacing:-.082em;margin:32px 0 10px;line-height:1}
+h1 span{color:#ed6035}
+h2{font-size:clamp(34px,4vw,58px);letter-spacing:-.055em;margin:0 0 40px}
+.hero h2{font:italic min(3.6vw,51px) Georgia;color:#075b54;letter-spacing:-.045em;margin:0}
+p{font-size:18px;line-height:1.58;color:#405450;max-width:485px;margin:24px 0 32px}
+.actions{font-size:15px;gap:clamp(14px,2vw,32px)}
+.cta{background:#075b54;color:white;padding:17px 22px;border-radius:6px;display:flex;gap:20px}
+.cta:hover{background:#123632;color:white}
+figure{margin:0}
+canvas{width:100%;display:block}
+figcaption{text-align:center;margin-top:12px}
+section+section,footer{border-top:1px solid #adbbb4;padding:54px 0 90px}
+article{border-top:1px solid #ccd4cd;display:grid;grid-template-columns:31% 1fr 16%;gap:2%;padding:32px 0}
+h3{font-size:29px;letter-spacing:-1px;margin:0 0 10px}
+article p{margin:0 0 15px;max-width:620px;font-size:17px}
+article a{text-align:right}
+footer h2{font-size:min(6vw,78px);margin:32px 0}
+@media(max-width:800px){
+header{height:auto;flex-wrap:wrap;gap:20px;padding:20px 0}
+nav{order:3;width:100%;justify-content:space-between;gap:5px}
+.hero,article{grid-template-columns:1fr;gap:20px}
+.hero{padding:52px 0 36px}
+h1{font-size:14vw;margin-top:24px}
+.hero h2{font-size:7.2vw}
+p{font-size:16px}
+figure{width:min(100%,450px);margin:auto}
+.actions{font-size:14px;justify-content:space-between;gap:5px}
+.cta{padding:14px;gap:10px}
+article a{text-align:left}
+section+section{padding:38px 0}
+}
+@media print{body{width:100%}button,nav,.actions,figure,footer{display:none}article{break-inside:avoid}}
+small{overflow-wrap:anywhere}
+#team small{text-transform:none;letter-spacing:0}
+@media(max-width:520px){nav{font-size:12px}.actions{font-size:13px}}
+@media(min-width:801px) and (max-width:990px){.actions{font-size:13px}.cta{padding:15px;gap:8px}}
+.links{display:grid;align-content:start;gap:10px} @media print{article,#jobs article{padding:4px 0}article p{font-size:9.5pt}}
