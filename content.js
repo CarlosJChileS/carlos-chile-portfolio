@@ -10,7 +10,7 @@ const otherProjects=[
 ['TaskMate','taskmate','Task manager with a PostgreSQL database and automated Azure deployments.','Gestor de tareas con PostgreSQL y despliegues automáticos en Azure.'],
 ['AI or Real?','ai-or-real-quiz','Multiplayer quiz with gesture controls using OpenCV and MediaPipe.','Juego multijugador con control por gestos mediante OpenCV y MediaPipe.'],
 ['Clean Architecture Todo API','clean-architecture-todo-api','TypeScript REST API with interchangeable data sources.','API REST en TypeScript con fuentes de datos intercambiables.'],
-['Portfolio','carlos-chile-portfolio','Source code for this bilingual site and its coastal illustration.','Código de esta web bilingüe y su ilustración costera.']]
+]
 const jobs=[
 ['Law firm','May 2026 – Nov 2026','May 2026 – nov 2026','Developer & systems lead','Desarrollador y responsable de sistemas','I built a CRM for client records, cases, meetings and finances with React, TypeScript, Supabase and PostgreSQL.','Desarrollé un CRM para gestionar clientes, casos, reuniones y finanzas con React, TypeScript, Supabase y PostgreSQL.'],
 ['Fábrica Manabita de Comercio','Aug 2026 – Oct 2026','Ago 2026 – oct 2026','Data entry & automation','Ingreso de datos y automatización','I automated repetitive calculations and form entry for shipping documents with JavaScript and Tampermonkey.','Automaticé cálculos repetitivos y el registro de datos de guías de remisión con JavaScript y Tampermonkey.'],
@@ -32,7 +32,7 @@ document.querySelector('#projects').innerHTML=projects.slice(0,resume?3:6).map((
 document.querySelector('#jobs').innerHTML=jobs.map(([name,en,sp,a,b,c,d])=>`<article><div><h3>${es&&name==='Law firm'?'Estudio jurídico':name}</h3><time>${tr(en,sp)}</time></div><div><strong>${tr(a,b)}</strong><p>${tr(c,d)}</p></div></article>`).join('')
 if(!resume){
 document.querySelector('#others').innerHTML=otherProjects.map(([name,repo,en,sp])=>
- `<article><h3>${repo==='carlos-chile-portfolio'?tr(name,'Portafolio'):name}</h3><p>${tr(en,sp)}</p><a href="https://github.com/CarlosJChileS/${repo}">${tr('Source','Código')} ↗</a></article>`
+ `<article><h3>${name}</h3><p>${tr(en,sp)}</p><a href="https://github.com/CarlosJChileS/${repo}">${tr('Source','Código')} ↗</a></article>`
 ).join('')
 const contributions=[
 ['Yapa','justinz12xd/HACKATON-TAWS','I connected voice recording to transcription and the finance agent. I tested both microphone permission outcomes with Playwright.','Conecté la grabación de voz con la transcripción y el agente financiero. Probé con Playwright los casos de permiso de micrófono concedido y denegado.'],

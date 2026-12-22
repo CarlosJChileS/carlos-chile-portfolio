@@ -26,7 +26,7 @@ const previews = []
 const shots = {
  RastroSeguro:0, 'Brecha Tecnológica en el Ecuador':1, 'ExposIA Clean':2,
  AlertaViva:3, ILIA:4, Yapa:6, WatchHub:7, 'Aristóteles':9,
- TaskMate:13, Portfolio:16, Portafolio:16
+ TaskMate:13
 }
 const viewer=document.createElement('dialog')
 viewer.className='viewer'
