@@ -1,0 +1,37 @@
+html{background:#101a1b;color:#f5f3eb;--mint:#a6efd1;--line:#344447;scroll-padding:30px}
+header,section+section,footer,article,#about{border-color:var(--line)}
+.brand svg,small,figcaption,.tech,time,button,.hero h2,h1 span,dt,summary{color:var(--mint)}
+p,dd,li{color:#c4d1cf}
+nav{gap:24px}
+a:hover,button:hover,summary:hover{color:#ffba85}
+.hero{padding:clamp(55px,6vw,95px) 0;grid-template-columns:57% 43%}
+.hero h2{font-size:clamp(27px,3vw,43px)}
+.hero p{max-width:530px}
+i{background:var(--mint);box-shadow:0 0 0 5px #24433b}
+.cta{background:var(--mint);color:#11201b;border-radius:40px}
+.cta:hover{background:#f3c19b;color:#111}
+figure{position:relative;width:100%;background:radial-gradient(#4a6261 1px,transparent 1.2px) 0 0/17px 17px}
+.portrait{position:relative;width:77%;margin:auto;isolation:isolate}
+.portrait img{display:block;width:100%;height:auto;border-radius:50%;filter:grayscale(1) sepia(.12);border:6px solid #101a1b}
+.portrait:before{content:"";position:absolute;inset:-3%;border:1px solid var(--mint);border-radius:50%;transform:rotate(-35deg) scaleX(1.14);z-index:-1}
+.portrait span{position:absolute;right:-4%;top:2%;font-size:clamp(48px,6vw,90px);color:#ffba85;line-height:1}
+figcaption{width:fit-content;background:#101a1b;padding:5px 16px;margin:26px auto 0}
+aside{background:#1a3030;color:var(--mint);display:flex;justify-content:space-between;gap:15px;align-items:center;padding:25px 3%;border-left:3px solid var(--mint);flex-wrap:wrap}
+#about{display:grid;grid-template-columns:1.2fr 1fr;gap:0 9%;padding:80px 0}
+#about h2{grid-column:1/-1}#about p,dl{margin-top:0}
+dt{font-weight:bold}dd{margin:6px 0 24px;line-height:1.55}
+#projects{display:grid;grid-template-columns:1fr 1fr;gap:22px;counter-reset:item}
+#projects article{display:flex;flex-direction:column;gap:21px;background:#182628;padding:clamp(22px,3vw,42px);border:1px solid var(--line);border-radius:14px;counter-increment:item}
+#projects article:before{content:'0' counter(item);font:italic 32px Georgia;color:#ffba85}
+#projects article:first-child{background:#1a3834}
+#projects article div:nth-child(2){flex:1}
+.links{display:flex;flex-wrap:wrap;gap:24px}
+summary{cursor:pointer;padding-top:16px;border-top:1px solid #405557;font-weight:bold}
+details dl{margin:22px 0 0}
+#jobs article{grid-template-columns:34% auto}
+li{line-height:1.8}ul{padding-left:20px}
+footer a{display:inline-block;margin:0 18px 8px 0}
+footer h2 a{margin:0}
+@media(max-width:980px){nav{gap:12px;font-size:13px}header{gap:12px}}
+@media(max-width:800px){.hero,#about,#projects,#jobs article{grid-template-columns:1fr}.hero{gap:48px}figure{max-width:360px}#about{padding:50px 0}#about dl{margin:38px 0 0}nav{flex-wrap:wrap;gap:12px;font-size:12px}.actions{max-width:420px}header{gap:20px}aside{padding:20px}h3{overflow-wrap:anywhere}}
+@media(max-width:800px){.portrait:before{transform:rotate(-35deg) scaleX(1.06)}figure{overflow:clip;padding-top:25px}}
