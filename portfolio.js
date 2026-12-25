@@ -79,11 +79,3 @@ document.querySelectorAll('#projects article,#teams article,#others article').fo
  if(row.closest('#projects'))row.prepend(button)
  else row.firstElementChild.append(button)
 })
-const observer=new IntersectionObserver(entries=>{
- for(const {target,isIntersecting} of entries){
-  if(!isIntersecting)continue
-  observer.unobserve(target)
-  if(!reduced.matches)target.animate([{opacity:.2,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.2,.7,.25,1)'})
- }
-},{threshold:.04})
-document.querySelectorAll('section:not(.hero) h2, article, footer').forEach(el=>observer.observe(el))
