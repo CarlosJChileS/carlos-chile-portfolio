@@ -9,7 +9,6 @@ const otherProjects=[
 ['LearnPro Academy','learnpro-academy','Course platform with Stripe subscriptions and 30 Supabase Edge Functions.','Plataforma de cursos con suscripciones de Stripe y 30 funciones de Supabase.'],
 ['TaskMate','taskmate','Task manager with a PostgreSQL database and automated Azure deployments.','Gestor de tareas con PostgreSQL y despliegues automáticos en Azure.'],
 ['AI or Real?','ai-or-real-quiz','Multiplayer quiz with gesture controls using OpenCV and MediaPipe.','Juego multijugador con control por gestos mediante OpenCV y MediaPipe.'],
-['Clean Architecture Todo API','clean-architecture-todo-api','TypeScript REST API with interchangeable data sources.','API REST en TypeScript con fuentes de datos intercambiables.'],
 ]
 const jobs=[
 ['Law firm','May 2026 – Nov 2026','May 2026 – nov 2026','Developer & systems lead','Desarrollador y responsable de sistemas','I built a CRM for client records, cases, meetings and finances with React, TypeScript, Supabase and PostgreSQL.','Desarrollé un CRM para gestionar clientes, casos, reuniones y finanzas con React, TypeScript, Supabase y PostgreSQL.'],

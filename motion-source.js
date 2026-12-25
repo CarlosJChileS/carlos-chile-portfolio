@@ -72,3 +72,70 @@ const panels=new IntersectionObserver(entries=>{
 })
 document.querySelectorAll('section:not(.hero) h2, article, footer').forEach(el=>panels.observe(el))
 
+
+// Folded paper solids. Project the triangular faces in depth order.
+function sectionArt(heading,index){
+  const badge=document.createElement('canvas')
+  badge.width=200
+  badge.height=180
+  badge.className='section-art'
+  badge.setAttribute('aria-hidden','true')
+  heading.append(badge)
+  const ctx=badge.getContext('2d')
+  const count=3+index%4
+  const ring=Array.from({length:count},(_,i)=>{
+    const a=i*2*Math.PI/count
+    return new Vector3(Math.cos(a),0,Math.sin(a))
+  })
+  const vertices=[...ring,new Vector3(0,1.16,0),new Vector3(0,-1.16,0)]
+  const faces=ring.flatMap((_,i)=>[0,1].map(side=>({
+    indices:[i,(i+1)%count,count+side],
+    color:colors[(i+side*2)%colors.length]
+  })))
+  const spin={angle:index+.4}
+  function render(){
+    const euler=new Euler(.34,spin.angle,.38)
+    const pts=vertices.map(v=>v.clone().applyEuler(euler))
+    const depth=face=>face.indices.reduce((sum,i)=>sum+pts[i].z,0)
+    ctx.clearRect(0,0,200,180)
+    ctx.strokeStyle='#151218'
+    ctx.lineWidth=4
+    for(const face of faces.sort((a,b)=>depth(a)-depth(b))){
+      ctx.beginPath()
+      for(const i of face.indices){
+        const v=pts[i]
+        ctx.lineTo(100+70*v.x,90-70*v.y)
+      }
+      ctx.closePath()
+      ctx.fillStyle=face.color
+      ctx.fill()
+      ctx.stroke()
+    }
+  }
+  render()
+  let turn
+  function rotateBadge(){
+    if(reduced.matches)return
+    turn?.pause()
+    turn=animate(spin,{angle:spin.angle+Math.PI,duration:1050,ease:'outCubic',onUpdate:render})
+  }
+  heading.addEventListener('pointerenter',rotateBadge)
+  const reveal=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){
+      reveal.disconnect()
+      rotateBadge()
+    }
+  })
+  reveal.observe(heading)
+}
+document.querySelectorAll('main section:not(.hero) h2').forEach(sectionArt)
+for(const shot of document.querySelectorAll('.shot')){
+  shot.addEventListener('pointermove',event=>{
+    if(reduced.matches||event.pointerType!=='mouse')return
+    const rect=shot.getBoundingClientRect()
+    const x=(event.clientX-rect.left)/rect.width-.5
+    const y=(event.clientY-rect.top)/rect.height-.5
+    shot.style.transform=`perspective(900px) rotateX(${-8*y}deg) rotateY(${8*x}deg)`
+  })
+  shot.addEventListener('pointerleave',()=>shot.style.removeProperty('transform'))
+}

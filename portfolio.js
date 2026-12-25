@@ -79,3 +79,12 @@ document.querySelectorAll('#projects article,#teams article,#others article').fo
  if(row.closest('#projects'))row.prepend(button)
  else row.firstElementChild.append(button)
 })
+
+const portrait = document.querySelector('.portrait')
+portrait.addEventListener('click', () => {
+  const selected = portrait.getAttribute('aria-pressed') === 'true'
+  portrait.setAttribute('aria-pressed', String(!selected))
+})
+portrait.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse') portrait.setAttribute('aria-pressed', 'false')
+})

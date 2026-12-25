@@ -78,3 +78,24 @@ main section:not(.hero) h2{width:fit-content;background:var(--ink);color:var(--p
  .cta{padding:13px 15px}
 }
 @media(max-width:410px){header{gap:12px}.brand{font-size:15px}#theme,#lang{letter-spacing:0;font-size:11px}nav{justify-content:start;gap:12px 18px}}
+
+.cover .portrait{display:block;margin:auto;padding:0;background:#fff;box-shadow:7px 7px #171519}
+.cover .portrait img{filter:none;box-shadow:none;transform:none}
+.cover .portrait:after{display:none}
+.portrait .photo{position:absolute;inset:0;opacity:0}
+.portrait[aria-pressed=true] .photo{opacity:1}
+.portrait span{position:absolute;inset:auto auto 4% 3%;font:700 11px/1.4 monospace;padding:5px 8px;background:#151218;color:white;transform:rotate(-3deg)}
+@media(hover:hover){.portrait:hover .photo{opacity:1}}
+.section-art{display:inline-block;width:1.5em;height:1.35em;margin:-.18em 0 -.18em .35em;vertical-align:middle;transform:skew(5deg)}
+main section:not(.hero) h2{overflow-wrap:anywhere}
+#jobs article{position:relative;border-left:3px solid var(--accent);padding-left:22px}
+#jobs article:before{content:"";position:absolute;left:-8px;top:38px;width:13px;height:13px;background:var(--accent);transform:rotate(45deg)}
+#education li::marker{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+ .portrait .photo{transition:opacity .32s ease}
+ .shot{transition:transform .22s ease-out,box-shadow .22s}
+ .shot:is(:hover,:focus-visible){box-shadow:5px 5px var(--accent)}
+ #jobs article,#teams article,#others article{transition:background-color .3s}
+ :is(#jobs,#teams,#others) article:is(:hover,:focus-within){background:var(--wash)}
+}
+@media(max-width:520px){main section:not(.hero) h2{font-size:26px;padding:9px 12px}.section-art{width:1.2em}}
