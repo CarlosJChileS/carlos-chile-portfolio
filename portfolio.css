@@ -61,3 +61,6 @@ body:has(.viewer[open]){overflow:hidden}
  .portrait:hover img{transform:scale(1.025)}
  @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
+.viewer .shot-original{font-size:13px;color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.viewer div{gap:8px}
+.viewer button{flex-shrink:0}

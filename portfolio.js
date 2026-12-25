@@ -32,7 +32,7 @@ const viewer=document.createElement('dialog')
 viewer.className='viewer'
 viewer.setAttribute('aria-labelledby','shot-name')
 viewer.innerHTML=`<div><strong id="shot-name"></strong><button aria-label="${tr('Close','Cerrar')}">×</button></div>
-<img alt=""><div><button aria-label="${tr('Previous','Anterior')}">←</button><span aria-live="polite"></span><button aria-label="${tr('Next','Siguiente')}">→</button></div>`
+<img alt=""><div><button aria-label="${tr('Previous','Anterior')}">←</button><span aria-live="polite"></span><a class="shot-original" target="_blank" rel="noopener noreferrer">${tr('Open full image','Abrir imagen completa')} ↗</a><button aria-label="${tr('Next','Siguiente')}">→</button></div>`
 document.body.append(viewer)
 const [closeShot,prevShot,nextShot]=viewer.querySelectorAll('button')
 const large=viewer.querySelector('img')
@@ -42,6 +42,7 @@ function showShot(n){
  current=(n+previews.length)%previews.length
  const {name,src}=previews[current]
  large.src=src
+ viewer.querySelector('.shot-original').href=src
  large.alt=name
  viewer.querySelector('strong').textContent=name
  viewer.querySelector('span').textContent=`${current+1} / ${previews.length}`
@@ -53,8 +54,10 @@ prevShot.onclick=()=>showShot(current-1)
 nextShot.onclick=()=>showShot(current+1)
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
 viewer.onkeydown=e=>{
- if(e.key==='ArrowLeft')prevShot.click()
- if(e.key==='ArrowRight')nextShot.click()
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  showShot(current+(e.key==='ArrowLeft'?-1:1))
+ }
 }
 let startX
 large.ontouchstart=e=>{startX=e.touches[0].clientX}
@@ -71,6 +74,7 @@ document.querySelectorAll('#projects article,#teams article,#others article').fo
  button.className='shot'
  button.setAttribute('aria-label',tr('Enlarge screenshot of ','Ampliar captura de ')+name)
  button.innerHTML=`<img src="${src}" width="1360" height="820" loading="lazy" alt=""><span aria-hidden="true">⤢</span>`
+ button.setAttribute('aria-haspopup','dialog')
  button.onclick=()=>showShot(index)
  if(row.closest('#projects'))row.prepend(button)
  else row.firstElementChild.append(button)
