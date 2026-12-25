@@ -99,3 +99,46 @@ main section:not(.hero) h2{overflow-wrap:anywhere}
  :is(#jobs,#teams,#others) article:is(:hover,:focus-within){background:var(--wash)}
 }
 @media(max-width:520px){main section:not(.hero) h2{font-size:26px;padding:9px 12px}.section-art{width:1.2em}}
+
+/* Hinged paper, cropped to the chapter so it never covers the preceding panel. */
+main > section:not(.hero),main > footer{position:relative;isolation:isolate}
+.paper-turn{
+  position:absolute;inset:0 0 auto;height:min(100%,45vh);
+  z-index:3;pointer-events:none;overflow:clip;
+  perspective:1800px;perspective-origin:right center;
+  opacity:var(--fade);
+}
+.paper-shadow,.paper-leaf,.paper-back{position:absolute;inset:0}
+.paper-shadow{background:linear-gradient(90deg,transparent,#100a09);opacity:var(--shade)}
+.paper-leaf{
+  transform-origin:right center;
+  transform:rotateY(var(--angle)) skewY(var(--curl));
+  background:linear-gradient(90deg,var(--paper),var(--panel) 58%,var(--paper));
+  border:2px solid var(--line);
+  box-shadow:-15px 10px 26px #09030944;
+}
+.paper-back{
+  background:linear-gradient(90deg,#0003,transparent 4%,#ffffff1f 30%,transparent 75%,#0002),
+    radial-gradient(color-mix(in srgb,var(--ink) 20%,transparent) 1px,transparent 1.5px) 0 0/6px 6px;
+  border-left:6px solid var(--accent);
+}
+.paper-back:after{
+  content:"";position:absolute;top:-1px;left:-7px;width:clamp(32px,7vw,90px);aspect-ratio:1;
+  background:linear-gradient(135deg,var(--ink) 49%,var(--paper) 50%,var(--panel) 66%,#0003 68%,transparent 76%);
+}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    #projects article,#teams article,#others article,#jobs article,#education ul,#about dl{
+      animation:open-panel linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 40%;
+      transform-origin:top right;
+    }
+    #projects article:nth-child(even),#teams article:nth-child(even){transform-origin:top left}
+    @keyframes open-panel{
+      from{transform:perspective(1400px) rotateX(-10deg) rotateY(7deg) translateY(15px);opacity:.55}
+      to{transform:none;opacity:1}
+    }
+  }
+}
+@media(prefers-reduced-motion:reduce),print{.paper-turn{display:none}}
