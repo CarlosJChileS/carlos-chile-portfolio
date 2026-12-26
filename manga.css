@@ -242,12 +242,12 @@ html[data-theme=dark]{--paper:#191b1c;--panel:#222627;--ink:#eae6da;--muted:#cec
 .volume,.spine,.jacket{display:flex;position:absolute;inset:0;align-items:center}
 .volume{transform-style:preserve-3d;transform:rotateY(-4deg);transform-origin:left}
 .spine{
- flex-direction:column;gap:9px;padding:12px 0;background:var(--binding);
+ flex-direction:column;gap:19px;padding:12px 0;background:var(--binding) url(bindings.webp) var(--offset) 50%/1500% 100%;
  box-shadow:inset 4px 0 7px #fff2,inset -5px 0 6px #0005,2px 5px 5px #0009;
  border-radius:4px;overflow:hidden;border-block:3px double #c2a477
 }
 .spine b{font:italic bold 19px Georgia;color:#ffdfae}
-.spine span{writing-mode:vertical-rl;font:17px/1.15 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-height:147px}
+.spine span{writing-mode:vertical-rl;font:17px/1.15 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-height:136px}
 .jacket{
  left:100%;width:145px;transform-origin:left;transform:rotateY(90deg);
  flex-direction:column;background:var(--binding);box-shadow:inset 4px 0 5px #0008;border:1px solid #0008;
@@ -266,3 +266,10 @@ html[data-theme=dark]{--paper:#191b1c;--panel:#222627;--ink:#eae6da;--muted:#cec
 .sample button span{position:absolute;right:0;bottom:0;background:var(--ink);color:var(--paper);padding:5px 10px}
 @media(prefers-reduced-motion:no-preference){.volume{transition:transform .38s ease}.shelf button{transition:margin .38s ease}}
 @media(max-width:700px){.sample{grid-template-columns:1fr;gap:14px}.sample p{margin:6px 0}.sample h3{margin:4px 0}.shelf{padding-top:29px}}
+.shelf.rendered{display:block;padding:0;border:0;background:linear-gradient(#241b1c,#49352a);position:relative}
+.bookstage{position:relative;min-width:850px;aspect-ratio:17/7.3;display:grid;grid-template-columns:repeat(15,1fr);padding-inline:5.882%;box-sizing:border-box}
+.bookstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.shelf.rendered button{align-self:center;height:76%;margin:0;transition:none}
+.shelf.rendered button:focus-visible{outline:2px dashed #fff3cd;outline-offset:-2px}
+.bookstage .volume{display:none}
+.shelf-help{font-size:14px;padding:12px 16px;text-align:center;color:var(--muted);border-bottom:1px solid var(--line)}

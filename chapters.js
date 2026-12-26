@@ -63,7 +63,11 @@ reader.setAttribute('aria-labelledby','chapter-title')
 document.body.append(reader)
 const number=n=>String(n+1).padStart(2,'0')
 const chapterWord=tr('Chapter','Capítulo')
-const chapters=chapterRows.map((row,index)=>{
+const readingOrder=['rastroseguro','brecha','ilia','mcp','alertaviva','exposia','yapa','mediciana','aristoteles','watchhub','siap','ambiental','learnpro','taskmate','ai-or-real']
+const chapters=readingOrder.map((key,position)=>{
+  const index=chapterIds.indexOf(key)
+  const row=chapterRows[index]
+  row.parentElement.append(row)
   const name=row.querySelector('h3').textContent
   const id=chapterIds[index]
   const study=caseStudies[index]?.[es?'es':'en']
@@ -79,7 +83,7 @@ const chapters=chapterRows.map((row,index)=>{
   const anchor=document.createElement('a')
   anchor.className='read-link'
   anchor.href='#chapter-'+id
-  anchor.textContent=tr('Read chapter','Leer capítulo')+' '+number(index)+' →'
+  anchor.textContent=tr('Read chapter','Leer capítulo')+' '+number(position)+' →'
   anchor.setAttribute('aria-label',anchor.textContent+' · '+name)
   const actions=row.querySelector('.links')||row.lastElementChild
   if(actions.matches('a')){
@@ -105,7 +109,7 @@ const chapters=chapterRows.map((row,index)=>{
     }
     group.append(cover)
   }
-  return {id,name,challenge,contribution,tech,images,links,anchor,row}
+  return {art:index,id,name,challenge,contribution,tech,images,links,anchor,row}
 })
 let opened=-1
 let originHash=''
@@ -133,7 +137,7 @@ function renderChapter(index){
       <div class="frontispiece">
         <button class="chapter-toggle" aria-pressed="false" aria-label="${tr('Show screenshot','Mostrar captura')} · ${name}"></button>
         <div><h2 id="chapter-title">${name}</h2>
-        <p>${tr('Cover inspired by','Portada inspirada en')} <em>${inspirations[index]}</em></p></div>
+        <p>${tr('Cover inspired by','Portada inspirada en')} <em>${inspirations[chapter.art]}</em></p></div>
       </div>
       <div class="frames">
         ${images.map((img,i)=>`<button class="frame" aria-label="${tr('Enlarge','Ampliar')} · ${img.name}"><img src="${img.src}" alt="${img.name}"><span>${i?img.name.split(' · ').pop():tr('Overview','Vista general')} ⤢</span></button>`).join('')}
@@ -147,7 +151,7 @@ function renderChapter(index){
     <div class="reader-nav"><button class="previous" ${index===0?'disabled':''}>← ${tr('Previous','Anterior')}</button>
     <button class="next">${index===chapters.length-1?tr('Finish','Terminar'):tr('Next','Siguiente')+' →'}</button></div>`
   const toggle=reader.querySelector('.chapter-toggle')
-  mountCover(toggle,index,images)
+  mountCover(toggle,chapter.art,images)
   if(images.length){
     toggle.onclick=()=>toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'))
   }else toggle.disabled=true
@@ -230,7 +234,7 @@ function buildLibrary(){
     if(selected===i)return
     selected=i
     const {name,images,id,tech}=chapters[i]
-    Array.from(shelf.children).forEach((book,j)=>book.setAttribute('aria-pressed',i===j))
+    Array.from(shelf.querySelectorAll("button")).forEach((book,j)=>book.setAttribute('aria-pressed',i===j))
     sample.querySelector('small').textContent=chapterWord+' '+number(i)+' / '+chapters.length
     sample.querySelector('h3').textContent=name
     sample.querySelector('p').textContent=tech
@@ -251,9 +255,10 @@ function buildLibrary(){
     const b=document.createElement('button')
     b.type='button'
     b.title=name
+    b.style.setProperty('--offset',i*100/14+'%')
     b.setAttribute('aria-label',name)
     b.style.setProperty('--binding',['#762b37','#273949','#345048','#392f41','#61422f'][i%5])
-    b.innerHTML=`<span class="volume"><span class="spine"><b>${number(i)}</b><span>${name}</span></span><span class="jacket">${coverArt(i)}<b>${name}</b></span></span>`
+    b.innerHTML=`<span class="volume"><span class="spine"><b>${number(i)}</b><span>${name}</span></span><span class="jacket">${coverArt(chapters[i].art)}<b>${name}</b></span></span>`
     b.onpointerenter=e=>{if(e.pointerType==='mouse')pick(i)}
     b.onfocus=()=>pick(i)
     b.onclick=()=>{
@@ -265,6 +270,10 @@ function buildLibrary(){
     }
     shelf.append(b)
   })
+  const hint=document.createElement('div')
+  hint.className='shelf-help'
+  hint.textContent=tr('Hover or tap a book to open it.','Pasa el cursor o toca un libro para abrirlo.')
+  shelf.after(hint)
   pick(0)
 }
 buildLibrary()

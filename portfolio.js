@@ -7,7 +7,7 @@ lang.onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',es?'e
 
 const previews = []
 const shots = {
- RastroSeguro:0, 'Brecha Tecnológica en el Ecuador':1, 'ExposIA Clean':2,
+ RastroSeguro:0, 'Brecha Tecnológica en el Ecuador':1, 'ExposIA':2,
  AlertaViva:3, ILIA:4, Yapa:6, WatchHub:7, 'Aristóteles':9,
  'MCP Leyes Ecuador para Desarrolladores':5, MedicIAna:8, SIAP:10, 'Dashboard Ambiental':11, 'LearnPro Academy':12, TaskMate:13, 'AI or Real?':14
 }
