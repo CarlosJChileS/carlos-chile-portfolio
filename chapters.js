@@ -119,65 +119,99 @@ function closeChapter(){
   opened=-1
   reader.close()
   history.replaceState(null,'',location.pathname+location.search+(originHash||'#work'))
+  if(shelfOrigin){
+    shelfOrigin.focus({preventScroll:true})
+    shelfOrigin=null
+    return
+  }
   previous.anchor.focus({preventScroll:true})
   if(previous.row.getBoundingClientRect().top>innerHeight||previous.row.getBoundingClientRect().bottom<0)
     previous.row.scrollIntoView({block:'center',behavior:'instant'})
 }
-function renderChapter(index){
+let leaf=0
+let shelfOrigin
+function turnPage(step){
+  const pages=reader.querySelectorAll('.leaf')
+  const target=leaf+step
+  if(target<0){
+    if(opened>0)navigateChapter(opened-1,true)
+    return
+  }
+  if(target>=pages.length)return navigateChapter(opened+1)
+  showPage(target,step)
+}
+function showPage(index,direction){
+  const pages=reader.querySelectorAll('.leaf')
+  leaf=index
+  pages.forEach((el,i)=>el.hidden=i!==leaf)
+  const current=pages[leaf]
+  const spread=reader.querySelector('.spread')
+  spread.scrollTop=0
+  const first=leaf===0,last=leaf===pages.length-1
+  const prev=reader.querySelector('.previous')
+  prev.disabled=first&&opened===0
+  prev.textContent='← '+(first&&opened?tr('Chapter','Capítulo'):tr('Back','Atrás'))
+  reader.querySelector('.next').textContent=(last?(opened===chapters.length-1?tr('Finish','Fin'):tr('Chapter','Capítulo')):tr('Next','Siguiente'))+' →'
+  reader.querySelector('output').textContent=tr('Page ','Pág. ')+(leaf+1)+' / '+pages.length
+  reader.style.setProperty('--progress',100*(leaf+1)/pages.length+'%')
+  if(!reduced.matches){
+    current.getAnimations().forEach(a=>a.cancel())
+    current.style.transformOrigin=direction>0?'left center':'right center'
+    current.animate([{transform:'perspective(1600px) rotateY('+direction*72+'deg)',opacity:.28,filter:'brightness(.58)'},{transform:'perspective(1600px) rotateY(0deg)',opacity:1,filter:'brightness(1)'}],{duration:470,easing:'cubic-bezier(.2,.7,.2,1)'})
+  }
+}
+function renderChapter(index,fromEnd=false){
   const chapter=chapters[index]
-  const direction=index<opened?-1:1
   opened=index
   const {name,challenge,contribution,tech,images,links}=chapter
   reader.innerHTML=`
     <div class="reader-bar">
-      <strong>${chapterWord} ${number(index)} / ${chapters.length}</strong>
+      <strong>${chapterWord} ${number(index)} · ${name}</strong>
       <button class="close-book">${tr('Close','Cerrar')} ×</button>
     </div>
     <div class="spread">
-      <div class="frontispiece">
-        <button class="chapter-toggle" aria-pressed="false" aria-label="${tr('Show screenshot','Mostrar captura')} · ${name}"></button>
-        <div><h2 id="chapter-title">${name}</h2>
-        <p>${tr('Cover inspired by','Portada inspirada en')} <em>${inspirations[chapter.art]}</em></p></div>
-      </div>
-      <div class="frames">
-        ${images.map((img,i)=>`<button class="frame" aria-label="${tr('Enlarge','Ampliar')} · ${img.name}"><img src="${img.src}" alt="${img.name}"><span>${i?img.name.split(' · ').pop():tr('Overview','Vista general')} ⤢</span></button>`).join('')}
+      <div class="leaf">
+        <div class="frontispiece">
+          <button class="chapter-toggle" aria-pressed="false" aria-label="${tr('Show screenshot','Mostrar captura')} · ${name}"></button>
+          <div><h2 id="chapter-title">${name}</h2>
+          <p>${tr('Cover inspired by','Portada inspirada en')} <em>${inspirations[chapter.art]}</em></p></div>
+        </div>
         <div class="story"><h3>${tr('Challenge','El reto')}</h3><p>${challenge}</p></div>
-        <div class="story contribution"><h3>${tr('My contribution','Mi aporte')}</h3><p>${contribution}</p></div>
       </div>
-      <h3>${tr('Technologies','Tecnologías')}</h3>
-      <div class="stack">${tech.split(' · ').map(t=>`<span>${t}</span>`).join('')}</div>
-      <div class="sources">${links}</div>
+      ${images.map((img,i)=>`<div class="leaf">
+        <h3>${i?img.name.split(' · ').pop():tr('Overview','Vista general')}</h3>
+        <button class="frame" aria-label="${tr('Enlarge','Ampliar')} · ${img.name}"><img src="${img.src}" alt="${img.name}"><span>${tr('Enlarge','Ampliar')} ⤢</span></button>
+      </div>`).join('')}
+      <div class="leaf">
+        <div class="story contribution"><h2>${tr('My contribution','Mi aporte')}</h2><p>${contribution}</p></div>
+        <h3>${tr('Technologies','Tecnologías')}</h3>
+        <div class="stack">${tech.split(' · ').map(t=>`<span>${t}</span>`).join('')}</div>
+        <div class="sources">${links}</div>
+      </div>
     </div>
-    <div class="reader-nav"><button class="previous" ${index===0?'disabled':''}>← ${tr('Previous','Anterior')}</button>
-    <button class="next">${index===chapters.length-1?tr('Finish','Terminar'):tr('Next','Siguiente')+' →'}</button></div>`
+    <div class="reader-nav"><button class="previous"></button><output aria-live="polite"></output><button class="next"></button></div>`
   const toggle=reader.querySelector('.chapter-toggle')
   mountCover(toggle,chapter.art,images)
-  if(images.length){
-    toggle.onclick=()=>toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'))
-  }else toggle.disabled=true
+  toggle.onclick=()=>toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'))
   reader.querySelector('.close-book').onclick=closeChapter
-  reader.querySelector('.previous').onclick=()=>navigateChapter(index-1)
-  reader.querySelector('.next').onclick=()=>navigateChapter(index+1)
+  reader.querySelector('.previous').onclick=()=>turnPage(-1)
+  reader.querySelector('.next').onclick=()=>turnPage(1)
   reader.querySelectorAll('.frame').forEach((button,i)=>button.onclick=()=>showShot(i,images))
   if(!reader.open)reader.showModal()
-  reader.scrollTop=0
+  showPage(fromEnd?images.length+1:0,fromEnd?-1:1)
   reader.querySelector('.close-book').focus({preventScroll:true})
-  if(!reduced.matches){
-    const page=reader.querySelector('.spread')
-    page.animate([{transform:'perspective(1300px) rotateY('+direction*55+'deg)',opacity:.25,transformOrigin:direction>0?'right':'left'},{transform:'none',opacity:1}],{duration:510,easing:'cubic-bezier(.2,.7,.2,1)'})
-  }
 }
-function navigateChapter(i){
+function navigateChapter(i,fromEnd=false){
   if(i<0)return
   if(i>=chapters.length)return closeChapter()
   history.replaceState(null,'','#chapter-'+chapters[i].id)
-  renderChapter(i)
+  renderChapter(i,fromEnd)
 }
 reader.oncancel=e=>{e.preventDefault();closeChapter()}
 reader.onkeydown=e=>{
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault()
-    navigateChapter(opened+(e.key==='ArrowLeft'?-1:1))
+    turnPage(e.key==='ArrowLeft'?-1:1)
   }
 }
 function syncChapter(){
@@ -216,8 +250,7 @@ reader.addEventListener('touchend',event=>{
   const dy=point.clientY-gesture.y
   gesture=null
   if(Math.abs(dx)<Math.min(85,reader.clientWidth*.18) || Math.abs(dx)<1.8*Math.abs(dy))return
-  const next=opened+(dx<0?1:-1)
-  if(next>=0 && next<chapters.length)navigateChapter(next)
+  turnPage(dx<0?1:-1)
 },{passive:true})
 
 function buildLibrary(){
@@ -268,11 +301,16 @@ function buildLibrary(){
         shelf.scrollBy({left:left-(shelf.clientWidth-155)/2,behavior:reduced.matches?'instant':'smooth'})
       }
     }
+    b.setAttribute('aria-haspopup','dialog')
+    b.addEventListener('click',()=>{
+      shelfOrigin=b
+      navigateChapter(i)
+    })
     shelf.append(b)
   })
   const hint=document.createElement('div')
   hint.className='shelf-help'
-  hint.textContent=tr('Hover or tap a book to open it.','Pasa el cursor o toca un libro para abrirlo.')
+  hint.textContent=tr('Click or tap a book to read. Swipe or use the arrows to turn pages.','Haz clic o toca un libro para leer. Desliza o usa las flechas para pasar página.')
   shelf.after(hint)
   pick(0)
 }
