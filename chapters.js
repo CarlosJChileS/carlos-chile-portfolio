@@ -1,3 +1,14 @@
+const inspirations = [
+  'Monster', 'Serial Experiments Lain', 'Sound! Euphonium', 'Weathering With You',
+  'Assassination Classroom', 'Psycho-Pass', 'Spice and Wolf', 'Perfect Blue',
+  'Cells at Work!', 'The Apothecary Diaries', 'Planetes', 'Mushishi',
+  'Little Witch Academia', 'Bakuman', 'Ghost in the Shell'
+]
+function coverArt(index){
+  const x = (index % 4) * 100 / 3
+  const y = Math.floor(index / 4) * 100 / 3
+  return `<span class="ink-art" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`
+}
 const chapterRows = [...document.querySelectorAll('#projects article,#teams article,#others article')]
 const chapterIds = ['rastroseguro','brecha','exposia','alertaviva','ilia','mcp','yapa','watchhub','mediciana','aristoteles','siap','ambiental','learnpro','taskmate','ai-or-real']
 const extraPanels = {
@@ -50,6 +61,23 @@ const chapters=chapterRows.map((row,index)=>{
     actions.replaceWith(box)
     box.append(actions,anchor)
   }else actions.prepend(anchor)
+  const cover=document.createElement('a')
+  cover.className='chapter-cover'
+  cover.href=anchor.href
+  cover.setAttribute('aria-label',tr('Open ','Abrir ')+name)
+  cover.innerHTML=coverArt(index)
+  const preview=row.querySelector('.shot')
+  if(preview)preview.replaceWith(cover)
+  else if(row.closest('#projects'))row.prepend(cover)
+  else {
+    const title=row.querySelector('h3')
+    const group=title.closest('div')===row.parentElement?document.createElement('div'):title.parentElement
+    if(group!==title.parentElement){
+      title.replaceWith(group)
+      group.append(title)
+    }
+    group.append(cover)
+  }
   return {id,name,challenge,contribution,tech,images,links,anchor,row}
 })
 let opened=-1
@@ -75,7 +103,11 @@ function renderChapter(index){
       <button class="close-book">${tr('Close','Cerrar')} ×</button>
     </div>
     <div class="spread">
-      <h2 id="chapter-title">${name}</h2>
+      <div class="frontispiece">
+        ${coverArt(index)}
+        <div><h2 id="chapter-title">${name}</h2>
+        <p>${tr('Cover inspired by','Portada inspirada en')} <em>${inspirations[index]}</em></p></div>
+      </div>
       <div class="frames">
         ${images.map((img,i)=>`<button class="frame" aria-label="${tr('Enlarge','Ampliar')} · ${img.name}"><img src="${img.src}" alt="${img.name}"><span>${i?img.name.split(' · ').pop():tr('Overview','Vista general')} ⤢</span></button>`).join('')}
         <div class="story"><h3>${tr('Challenge','El reto')}</h3><p>${challenge}</p></div>
@@ -124,3 +156,30 @@ function syncChapter(){
 }
 window.addEventListener('hashchange',syncChapter)
 syncChapter()
+
+// Keep vertical reading, edge navigation and multi-touch zoom native.
+let gesture
+reader.addEventListener('touchstart', event => {
+  gesture = null
+  if(event.touches.length !== 1 || viewer.open)return
+  const {clientX:x,clientY:y}=event.touches[0]
+  if(x < 22 || x > innerWidth-22)return
+  gesture={x,y}
+},{passive:true})
+reader.addEventListener('touchmove',event=>{
+  if(!gesture)return
+  const point=event.touches[0]
+  const vertical=Math.abs(point.clientY-gesture.y)
+  if(event.touches.length>1 || (vertical>12 && vertical>Math.abs(point.clientX-gesture.x)))gesture=null
+},{passive:true})
+reader.addEventListener('touchcancel',()=>{gesture=null})
+reader.addEventListener('touchend',event=>{
+  if(!gesture || !reader.open)return
+  const point=event.changedTouches[0]
+  const dx=point.clientX-gesture.x
+  const dy=point.clientY-gesture.y
+  gesture=null
+  if(Math.abs(dx)<Math.min(85,reader.clientWidth*.18) || Math.abs(dx)<1.8*Math.abs(dy))return
+  const next=opened+(dx<0?1:-1)
+  if(next>=0 && next<chapters.length)navigateChapter(next)
+},{passive:true})
