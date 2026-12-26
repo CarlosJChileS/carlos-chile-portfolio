@@ -325,3 +325,21 @@ function buildLibrary(){
 buildLibrary()
 
 
+
+const emblems=document.querySelectorAll('.emblems button')
+for(const emblem of emblems){
+  emblem.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||reduced.matches)return
+    const rect=emblem.getBoundingClientRect()
+    emblem.style.setProperty('--tilt-x',(0.5-(e.clientY-rect.top)/rect.height)*32+'deg')
+    emblem.style.setProperty('--tilt-y',((e.clientX-rect.left)/rect.width-0.5)*38+'deg')
+  })
+  emblem.addEventListener('pointerleave',()=>{
+    emblem.style.removeProperty('--tilt-x')
+    emblem.style.removeProperty('--tilt-y')
+  })
+  emblem.onclick=()=>{
+    const active=emblem.getAttribute('aria-pressed')==='true'
+    emblems.forEach(el=>el.setAttribute('aria-pressed',String(el===emblem&&!active)))
+  }
+}

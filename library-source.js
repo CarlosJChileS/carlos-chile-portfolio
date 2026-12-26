@@ -8,7 +8,14 @@ async function enhance(){
  const canvas=document.createElement('canvas')
  canvas.setAttribute('aria-hidden','true')
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
- const [{scene},atlas]=await Promise.all([new GLTFLoader().loadAsync('library.glb'),new T.TextureLoader().loadAsync('covers.png'),document.fonts.ready])
+ const [{scene},atlas,city]=await Promise.all([new GLTFLoader().loadAsync('library.glb'),new T.TextureLoader().loadAsync('covers.png'),new T.TextureLoader().loadAsync('citadel.png'),document.fonts.ready])
+ const dyes={'0':0x98162e,'1':0x302036,'2':0x661429,'3':0x261726,'4':0x851c29,Walnut:0x28151f,Brass:0xdf9d68}
+ scene.traverse(o=>{
+   if(o.isMesh && Object.hasOwn(dyes,o.material.name))o.material.color.setHex(dyes[o.material.name])
+ })
+ const rim=new T.DirectionalLight(0xff193a,2.4)
+ rim.position.set(1,2,-4)
+ scene.add(rim)
  const camera=new T.OrthographicCamera(-8.5,8.5,3.65,-3.65,.1,60)
  camera.position.set(0,3.6,25)
  camera.lookAt(0,0,0)
@@ -46,6 +53,21 @@ async function enhance(){
      g.fillText(text,x,y,max)
    }
    panel(body,.85,4.38,0,0,.244,0,(g,w,h)=>{
+     const sky=city.image
+     const stripe=g.createLinearGradient(0,0,0,h)
+     stripe.addColorStop(0,'#af112b')
+     stripe.addColorStop(.22,'#240c17')
+     stripe.addColorStop(.64,'#130910')
+     stripe.addColorStop(1,'#68071b')
+     g.fillStyle=stripe
+     g.fillRect(0,0,w,h)
+     g.drawImage(sky,i*sky.width/15,0,sky.width/15,sky.height,0,h*.26,w,h*.72)
+     g.fillStyle='#10071077'
+     g.fillRect(0,h*.24,w,h*.66)
+     g.fillStyle='#ffbf93'
+     g.fillRect(0,149,w,3)
+     g.fillRect(0,h-32,w,3)
+     g.shadowColor='#07040a';g.shadowBlur=10;g.shadowOffsetY=4
      title(g,String(i+1).padStart(2,'0'),w/2,80,70,w*.88)
      g.translate(w/2,h*.56);g.rotate(half)
      title(g,name,0,0,61,h*.69)
@@ -83,6 +105,7 @@ async function enhance(){
    return {body,hinge,load,t:0}
  })
  atlas.dispose()
+ city.dispose()
  let selected=-1,frame,last=0
  function request(){if(!frame)frame=requestAnimationFrame(draw)}
  function choose(i){

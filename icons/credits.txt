@@ -1,0 +1,1 @@
+Icons from Devicon (https://github.com/devicons/devicon), except MCP and LangGraph from Lobe Icons (https://github.com/lobehub/lobe-icons), Leaflet from Simple Icons (https://simpleicons.org), RustFS from https://rustfs.com/apple-touch-icon.png and the custom NLP pictogram. Brand marks belong to their respective owners.

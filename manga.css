@@ -346,3 +346,21 @@ main section:not(.hero)>h2{color:#fff5e9;background:linear-gradient(108deg,#180f
  nav{justify-content:flex-start;gap:10px 16px}
  #contact{background-position:80% center}
 }
+.emblems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+.emblems button{perspective:420px;padding:0;min-height:86px;background:none;border:0;color:var(--ink);touch-action:manipulation}
+.emblems span{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-bottom:3px solid var(--line);transform-style:preserve-3d;font:600 14px/1.15 Arial,sans-serif;text-transform:none;letter-spacing:0;padding:10px 3px;overflow-wrap:anywhere}
+.emblems img{width:46px;height:46px;object-fit:contain;padding:6px;background:#fffaf4;border-radius:10px;box-shadow:0 3px 0 #65082244}
+.emblems button:is(:focus-visible,[aria-pressed=true]) span{border-color:var(--accent);background:var(--wash)}
+@media(prefers-reduced-motion:no-preference){
+ .emblems span,.emblems img{transition:transform .26s ease,box-shadow .26s ease}
+ .emblems button:is(:focus-visible,[aria-pressed=true]) span{transform:rotateX(-10deg) rotateY(15deg) translateZ(12px);box-shadow:-4px 6px 0 #a6102b}
+ .emblems button:is(:focus-visible,[aria-pressed=true]) img{transform:translateZ(28px) rotateZ(-7deg)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .emblems button:hover span{transform:rotateX(var(--tilt-x,-10deg)) rotateY(var(--tilt-y,12deg)) translateZ(10px);box-shadow:-4px 6px 0 #a6102b}
+ .emblems button:hover img{transform:translateZ(30px) rotateZ(-6deg)}
+}
+.library{border-color:#a61229;box-shadow:5px 6px #910a25}
+.library .shelf{background:linear-gradient(#1b0614aa,#32061266),url(citadel.png) center/cover;border-bottom:5px solid #af122d}
+.shelf:not(.rendered) .spine{background-blend-mode:luminosity;background-color:#700d25}
+.library .shelf-help{background:#220d17;color:#fff1df;border-bottom:2px solid #99132b}
