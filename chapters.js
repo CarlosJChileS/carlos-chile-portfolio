@@ -119,9 +119,9 @@ function closeChapter(){
   opened=-1
   reader.close()
   history.replaceState(null,'',location.pathname+location.search+(originHash||'#work'))
-  if(shelfOrigin){
-    shelfOrigin.focus({preventScroll:true})
-    shelfOrigin=null
+  if(readerOrigin){
+    readerOrigin.focus({preventScroll:true})
+    readerOrigin=null
     return
   }
   previous.anchor.focus({preventScroll:true})
@@ -129,7 +129,15 @@ function closeChapter(){
     previous.row.scrollIntoView({block:'center',behavior:'instant'})
 }
 let leaf=0
-let shelfOrigin
+let readerOrigin
+document.querySelectorAll('.arsenal a').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    readerOrigin=link
+    navigateChapter(chapters.findIndex(c=>link.hash==='#chapter-'+c.id))
+  })
+})
 function turnPage(step){
   const pages=reader.querySelectorAll('.leaf')
   const target=leaf+step
@@ -303,7 +311,7 @@ function buildLibrary(){
     }
     b.setAttribute('aria-haspopup','dialog')
     b.addEventListener('click',()=>{
-      shelfOrigin=b
+      readerOrigin=b
       navigateChapter(i)
     })
     shelf.append(b)
