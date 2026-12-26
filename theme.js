@@ -5,7 +5,10 @@ try{chosen=localStorage.getItem('portfolio-theme')}catch{}
 function applyTheme(){
  const dark=(chosen || (preference.matches?'dark':'light'))==='dark'
  document.documentElement.dataset.theme=dark?'dark':'light'
- toggle.setAttribute('aria-pressed',String(dark))
+ const spanish=new URLSearchParams(location.search).get('lang')==='es'
+ toggle.removeAttribute('aria-pressed')
+ toggle.firstElementChild.textContent=dark?'☀':'☾'
+ toggle.lastElementChild.textContent=spanish?(dark?'Modo claro':'Modo oscuro'):(dark?'Light mode':'Dark mode')
 }
 toggle.addEventListener('click',()=>{
  chosen=document.documentElement.dataset.theme==='dark'?'light':'dark'
