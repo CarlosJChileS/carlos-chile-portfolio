@@ -9,6 +9,33 @@ function coverArt(index){
   const y = Math.floor(index / 4) * 100 / 3
   return `<span class="ink-art" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`
 }
+function mountCover(element,index,images){
+  element.classList.add('flip-zone')
+  element.innerHTML=`<span class="book-depth"><span class="book-rotation">
+    <span class="book-face">${coverArt(index)}</span>
+  </span></span>`
+  if(images.length){
+    const back=document.createElement('img')
+    back.className='book-back'
+    back.alt=''
+    back.loading='lazy'
+    back.addEventListener('load',()=>element.classList.add('has-photo'),{once:true})
+    back.src=images[0].src
+    element.querySelector('.book-rotation').append(back)
+  }
+  element.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse'||reduced.matches)return
+    const rect=element.getBoundingClientRect()
+    const x=(event.clientX-rect.left)/rect.width
+    const y=(event.clientY-rect.top)/rect.height
+    element.style.setProperty('--lean',((x-.5)*15)+'deg')
+    element.style.setProperty('--pitch',((.5-y)*13)+'deg')
+  })
+  element.addEventListener('pointerleave',()=>{
+    element.style.removeProperty('--lean')
+    element.style.removeProperty('--pitch')
+  })
+}
 const chapterRows = [...document.querySelectorAll('#projects article,#teams article,#others article')]
 const chapterIds = ['rastroseguro','brecha','exposia','alertaviva','ilia','mcp','yapa','watchhub','mediciana','aristoteles','siap','ambiental','learnpro','taskmate','ai-or-real']
 const extraPanels = {
@@ -65,7 +92,7 @@ const chapters=chapterRows.map((row,index)=>{
   cover.className='chapter-cover'
   cover.href=anchor.href
   cover.setAttribute('aria-label',tr('Open ','Abrir ')+name)
-  cover.innerHTML=coverArt(index)
+  mountCover(cover,index,images)
   const preview=row.querySelector('.shot')
   if(preview)preview.replaceWith(cover)
   else if(row.closest('#projects'))row.prepend(cover)
@@ -104,7 +131,7 @@ function renderChapter(index){
     </div>
     <div class="spread">
       <div class="frontispiece">
-        ${coverArt(index)}
+        <button class="chapter-toggle" aria-pressed="false" aria-label="${tr('Show screenshot','Mostrar captura')} · ${name}"></button>
         <div><h2 id="chapter-title">${name}</h2>
         <p>${tr('Cover inspired by','Portada inspirada en')} <em>${inspirations[index]}</em></p></div>
       </div>
@@ -119,6 +146,11 @@ function renderChapter(index){
     </div>
     <div class="reader-nav"><button class="previous" ${index===0?'disabled':''}>← ${tr('Previous','Anterior')}</button>
     <button class="next">${index===chapters.length-1?tr('Finish','Terminar'):tr('Next','Siguiente')+' →'}</button></div>`
+  const toggle=reader.querySelector('.chapter-toggle')
+  mountCover(toggle,index,images)
+  if(images.length){
+    toggle.onclick=()=>toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'))
+  }else toggle.disabled=true
   reader.querySelector('.close-book').onclick=closeChapter
   reader.querySelector('.previous').onclick=()=>navigateChapter(index-1)
   reader.querySelector('.next').onclick=()=>navigateChapter(index+1)
@@ -183,3 +215,58 @@ reader.addEventListener('touchend',event=>{
   const next=opened+(dx<0?1:-1)
   if(next>=0 && next<chapters.length)navigateChapter(next)
 },{passive:true})
+
+function buildLibrary(){
+  const library=document.createElement('div')
+  library.className='library'
+  library.innerHTML=`<div class="shelf"></div>
+    <div class="sample"><div><small></small><h3></h3><p></p><a></a></div>
+    <button type="button"><img alt=""><span>${tr('Enlarge','Ampliar')} ⤢</span></button></div>`
+  document.querySelector('#projects').before(library)
+  const shelf=library.querySelector('.shelf')
+  const sample=library.querySelector('.sample')
+  let selected=-1
+  function pick(i){
+    if(selected===i)return
+    selected=i
+    const {name,images,id,tech}=chapters[i]
+    Array.from(shelf.children).forEach((book,j)=>book.setAttribute('aria-pressed',i===j))
+    sample.querySelector('small').textContent=chapterWord+' '+number(i)+' / '+chapters.length
+    sample.querySelector('h3').textContent=name
+    sample.querySelector('p').textContent=tech
+    const link=sample.querySelector('a')
+    link.href='#chapter-'+id
+    link.textContent=tr('Read chapter','Leer capítulo')+' →'
+    const btn=sample.querySelector('button')
+    btn.hidden=!images.length
+    if(images.length){
+      const img=btn.querySelector('img')
+      img.alt=name
+      img.src=images[0].src
+      btn.onclick=()=>showShot(0,images)
+      if(!reduced.matches)img.animate([{transform:'perspective(800px) rotateY(-16deg) scale(.91)'},{transform:'none'}],{duration:350})
+    }
+  }
+  chapters.forEach(({name},i)=>{
+    const b=document.createElement('button')
+    b.type='button'
+    b.title=name
+    b.setAttribute('aria-label',name)
+    b.style.setProperty('--binding',['#762b37','#273949','#345048','#392f41','#61422f'][i%5])
+    b.innerHTML=`<span class="volume"><span class="spine"><b>${number(i)}</b><span>${name}</span></span><span class="jacket">${coverArt(i)}<b>${name}</b></span></span>`
+    b.onpointerenter=e=>{if(e.pointerType==='mouse')pick(i)}
+    b.onfocus=()=>pick(i)
+    b.onclick=()=>{
+      pick(i)
+      if(shelf.scrollWidth>shelf.clientWidth){
+        const left=b.getBoundingClientRect().left-shelf.getBoundingClientRect().left
+        shelf.scrollBy({left:left-(shelf.clientWidth-155)/2,behavior:reduced.matches?'instant':'smooth'})
+      }
+    }
+    shelf.append(b)
+  })
+  pick(0)
+}
+buildLibrary()
+
+

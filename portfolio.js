@@ -9,7 +9,7 @@ const previews = []
 const shots = {
  RastroSeguro:0, 'Brecha Tecnológica en el Ecuador':1, 'ExposIA Clean':2,
  AlertaViva:3, ILIA:4, Yapa:6, WatchHub:7, 'Aristóteles':9,
- TaskMate:13
+ 'MCP Leyes Ecuador para Desarrolladores':5, MedicIAna:8, SIAP:10, 'Dashboard Ambiental':11, 'LearnPro Academy':12, TaskMate:13, 'AI or Real?':14
 }
 const viewer=document.createElement('dialog')
 viewer.className='viewer'
@@ -78,4 +78,5 @@ portrait.addEventListener('click', () => {
 portrait.addEventListener('pointerleave', event => {
   if (event.pointerType === 'mouse') portrait.setAttribute('aria-pressed', 'false')
 })
+
 
