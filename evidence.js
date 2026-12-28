@@ -32,12 +32,12 @@
     button.innerHTML=`<span>0${i+1}</span> ${project.name}`
     button.onclick=()=>{
       for(const sibling of choices.children)sibling.setAttribute('aria-pressed',String(sibling===button))
-      notes.innerHTML=`<h3>${area}</h3><p>${work}</p><div class="evidence-links"><a href="#chapter-${id}">${tr('View project','Ver proyecto')} →</a><a href="${proof}">${tr('View code','Ver código')} ↗</a></div>`
+      notes.innerHTML=`<h3>${area}</h3><div class="engine-stack">${project.tech}</div><p>${work}</p><div class="evidence-links"><a href="#chapter-${id}">${tr('View project','Ver proyecto')} →</a><a href="${proof}">${tr('View code','Ver código')} ↗</a></div>`
     }
     choices.append(button)
   })
   choices.firstElementChild.click()
-  document.querySelector('#skills').after(lab)
+  document.querySelector('#experience').after(lab)
 
   const awards=document.createElement('section')
   awards.id='achievements'
@@ -63,7 +63,18 @@
   languages.className='profile-languages'
   languages.innerHTML=`<strong>${tr('Languages','Idiomas')}</strong> ${tr('Spanish · English B1','Español · Inglés B1')}`
   document.querySelector('#about').append(languages)
+  const outcomes=[
+    tr('I built a CRM that brings client records, cases, meetings and finances together for the legal team.','Desarrollé un CRM que reúne los datos de clientes, casos, reuniones y finanzas del estudio jurídico.'),
+    tr('I automated recurring calculations and form entry for shipping documents.','Automaticé los cálculos repetitivos y el llenado de formularios para las guías de remisión.'),
+    tr('I customized websites, organized page content and implemented basic search optimization.','Personalicé sitios web, organicé el contenido y apliqué técnicas básicas de posicionamiento en buscadores.'),
+    tr('I built university applications and REST APIs backed by relational databases.','Desarrollé aplicaciones universitarias y APIs REST conectadas a bases de datos relacionales.')
+  ]
   document.querySelectorAll('#jobs article').forEach((item,i)=>{
+    item.querySelector('p').textContent=outcomes[i]
+    const stack=document.createElement('div')
+    stack.className='engine-stack'
+    stack.textContent=['React · TypeScript · Supabase · PostgreSQL','JavaScript · Tampermonkey','WordPress · SEO','C# · ASP.NET Core · Blazor Server · SQL'][i]
+    item.lastElementChild.append(stack)
     const marker=document.createElement('small')
     marker.className='mission-tag'
     marker.textContent=tr('Mission','Misión')+' 0'+(i+1)
@@ -78,4 +89,45 @@
     readerOrigin=a
     navigateChapter(index)
   })
+})()
+
+;(()=>{
+  const finder=document.createElement('div')
+  finder.className='project-finder'
+  finder.innerHTML=`<label for="stack-filter">${tr('Explore projects by technology','Explorar proyectos por tecnología')}</label>
+    <select id="stack-filter"><option value="">${tr('All technologies','Todas las tecnologías')}</option></select>
+    <output for="stack-filter"></output><div class="matches"></div>`
+  const select=finder.querySelector('select')
+  const list=finder.querySelector('.matches')
+  const groups=new Map()
+  for(const chapter of chapters){
+    for(const tech of chapter.tech.split(' · ')){
+      if(!groups.has(tech))groups.set(tech,[])
+      groups.get(tech).push(chapter)
+    }
+  }
+  for(const tech of [...groups.keys()].sort((a,b)=>a.localeCompare(b))){
+    select.add(new Option(tech+' ('+groups.get(tech).length+')',tech))
+  }
+  function update(){
+    const matches=groups.get(select.value)||chapters
+    finder.querySelector('output').textContent=matches.length+' / '+chapters.length
+    list.replaceChildren()
+    if(!select.value)return
+    for(const chapter of matches){
+      const link=document.createElement('a')
+      link.href='#chapter-'+chapter.id
+      link.textContent=chapter.name+' ↗'
+      link.onclick=e=>{
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+        e.preventDefault()
+        readerOrigin=link
+        navigateChapter(chapters.indexOf(chapter))
+      }
+      list.append(link)
+    }
+  }
+  select.onchange=update
+  document.querySelector('#work h2').after(finder)
+  update()
 })()

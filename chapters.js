@@ -109,7 +109,7 @@ const chapters=readingOrder.map((key,position)=>{
     }
     group.append(cover)
   }
-  return {art:index,id,name,challenge,contribution,tech,images,links,anchor,row}
+  return {architecture:study?.[2],art:index,id,name,challenge,contribution,tech,images,links,anchor,row}
 })
 let opened=-1
 let originHash=''
@@ -194,6 +194,7 @@ function renderChapter(index,fromEnd=false){
         <div class="story contribution"><h2>${tr('My contribution','Mi aporte')}</h2><p>${contribution}</p></div>
         <h3>${tr('Technologies','Tecnologías')}</h3>
         <div class="stack">${tech.split(' · ').map(t=>`<span>${t}</span>`).join('')}</div>
+        ${chapter.architecture?'<h3>'+tr('Architecture','Arquitectura')+'</h3><p>'+chapter.architecture+'</p>':''}
         <div class="sources">${links}</div>
       </div>
     </div>
