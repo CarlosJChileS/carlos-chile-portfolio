@@ -1,0 +1,71 @@
+html[data-view="recruit"] .cover{display:none}
+html[data-view="recruit"] .hero{grid-template-columns:1fr;max-width:900px;min-height:62vh}
+html[data-view="recruit"] .hero h1{font-size:clamp(58px,9vw,104px)}
+html[data-view="recruit"] .hero .intro>p{max-width:720px}
+html[data-view="recruit"] .hero .actions{flex-wrap:wrap}
+#view-mode{border:1px solid currentColor;border-radius:5px;padding:8px 12px;min-height:40px}
+#view-mode:focus-visible,#lang:focus-visible,a:focus-visible{outline:3px solid #ed6035;outline-offset:3px}
+@media(max-width:800px){html[data-view="recruit"] .hero{min-height:auto}}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
+.skip{position:fixed;top:-200px;z-index:150;background:var(--panel);padding:14px}
+.skip:focus{top:0}
+#menu{display:none}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:14px 4%}
+header nav{order:3;width:100%;display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--line)}
+.header-controls{gap:12px}
+#view-mode,#sound,#theme,#lang{font:bold 13px monospace;letter-spacing:0;text-transform:uppercase;min-height:38px;padding:5px 8px}
+#view-mode{background:#ae0d2b;color:white;border:0;border-radius:0}
+#sound:before{content:'○ ';font-size:17px}
+#sound[aria-pressed=true]:before{content:'● '}
+.hero .actions{display:flex;flex-wrap:wrap;gap:16px 22px}
+.hero .actions a{font-size:16px}
+.quick-pdf{display:none}
+.breeze{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.breeze i{position:absolute;left:104%;width:16px;height:6px;background:#e92240;border-radius:100% 0;animation:petals linear infinite}
+.breeze:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 72% 68%,#ff58651a,transparent 42%),radial-gradient(ellipse at 10% 82%,#ffcbcb16,transparent 34%);animation:haze 13s ease-in-out infinite alternate}
+@keyframes petals{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-115vw,160px) rotate(-400deg)}}
+@keyframes haze{to{transform:translateX(-20%);opacity:.35}}
+@media(prefers-reduced-motion:reduce){.breeze{display:none}}
+@media(max-width:850px){
+ #menu{display:block;min-height:38px}
+ header:not(.expanded) nav{display:none}
+ header nav{justify-content:start;gap:16px}
+ header .header-controls{width:100%;justify-content:space-between;gap:3px;flex-wrap:wrap}
+ #view-mode,#sound,#theme,#lang{font-size:clamp(10px,2.9vw,13px);padding:4px}
+}
+html[data-view=recruit] .hero{max-width:none;min-height:0;background:var(--panel);padding:42px 5%;color:var(--ink)}
+html[data-view=recruit] .hero h1{color:var(--ink);font:800 clamp(36px,6vw,72px)/1.12 Arial,sans-serif;text-shadow:none;transform:none;letter-spacing:-.05em;margin:16px 0}
+html[data-view=recruit] .hero h2{font:700 clamp(21px,3vw,31px)/1.2 Arial,sans-serif}
+html[data-view=recruit] .hero :is(h1 span,h2,small,.actions a:not(.cta)){color:var(--accent)}
+html[data-view=recruit] .hero p{color:var(--ink)}
+html[data-view=recruit] :is(.breeze,.paper-turn,.library,.mission-tag,#sound,.intro small i,.chapter-cover .book-face,.chapter-cover .book-rotation:before){display:none}
+html[data-view=recruit] .quick-pdf{display:inline}
+html[data-view=recruit] main section:not(.hero){padding-block:32px}
+html[data-view=recruit] main section:not(.hero)>h2{background:none;color:var(--ink);padding:0;box-shadow:none;text-transform:none;font:700 clamp(25px,3vw,36px)/1.2 Arial,sans-serif;transform:none}
+html[data-view=recruit] .chapter-cover :is(.book-depth,.book-rotation,.book-back){transform:none;box-shadow:none}
+html[data-view=recruit] #projects article{box-shadow:none;padding:22px;gap:14px}
+html[data-view=recruit] #projects .chapter-cover{max-width:380px}
+html[data-view=recruit] main :is(h3,.tech){font-family:Arial,sans-serif;font-weight:700;text-transform:none}
+html[data-view=recruit] main *{animation:none!important;transition:none!important}
+html[data-view=recruit]{background:var(--paper);scroll-behavior:auto}
+@media(max-width:380px){
+ header .header-controls{display:grid;grid-template-columns:auto auto auto auto;gap:2px}
+ header .header-controls button:is(#theme,#view-mode,#lang,#sound){font-size:10px;letter-spacing:-.2px;padding-inline:2px}
+ #sound:before{font-size:11px}
+ html[data-view=recruit] .hero h1{font-size:10vw}
+}
+@media(min-width:721px){
+ .guide-open:not(:hover,:focus-visible){padding-right:5px}
+ .guide-open:not(:hover,:focus-visible) span{display:none}
+}
+body:not(.resume) footer{padding-bottom:100px}
+html[data-view=recruit] #projects article:first-child{grid-template-columns:1fr}
+html[data-view=recruit] #projects article:first-child .chapter-cover{grid-row:auto}
+html[data-view=recruit] .chapter-cover .ink-art{background-image:none}
+html[data-view=recruit] .hero{padding-block:32px}
+html[data-view=recruit] #projects article h3{font-size:clamp(22px,2.15vw,32px)}
+html[data-view=recruit] .hero .actions .cta{box-shadow:none}
+html[data-view=recruit] .hero .intro{max-width:960px}
+html[data-view=recruit] .hero .intro>p{max-width:78ch}
+html[data-view=recruit] .hero h2{margin:10px 0}
+html[data-view=recruit] .hero h1{margin-top:10px}

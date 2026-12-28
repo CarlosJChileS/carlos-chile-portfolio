@@ -1,0 +1,104 @@
+;(()=>{
+ const root=document.documentElement
+ const params=new URLSearchParams(location.search)
+ const controls=document.querySelector('.header-controls')
+ const mode=document.createElement('button')
+ mode.id='view-mode'
+ mode.type='button'
+ const sound=document.createElement('button')
+ sound.id='sound'
+ sound.type='button'
+ sound.setAttribute('aria-pressed','false')
+ sound.textContent=tr('Sound','Sonido')
+ controls.prepend(mode,sound)
+ const actions=document.querySelector('.hero .actions')
+ const pdf='Carlos-Chile-'+tr('en','es')+'.pdf'
+ actions.insertAdjacentHTML('beforeend',`<a id="direct-contact" href="mailto:carloschilesilva@gmail.com">${tr('Contact me','Contactar')} ↗</a><a class="quick-pdf" href="${pdf}" download>CV PDF ↓</a>`)
+ document.querySelector('nav').id='nav'
+ const menu=document.createElement('button')
+ menu.id='menu'
+ menu.textContent=tr('Menu','Menú')
+ menu.setAttribute('aria-controls','nav')
+ menu.setAttribute('aria-expanded','false')
+ document.querySelector('.brand').after(menu)
+ const expand=on=>{
+   menu.setAttribute('aria-expanded',String(on))
+   document.querySelector('header').classList.toggle('expanded',on)
+ }
+ menu.onclick=()=>expand(menu.getAttribute('aria-expanded')!=='true')
+ document.querySelector('nav').addEventListener('click',()=>expand(false))
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){expand(false);menu.focus()}
+ })
+ let loaded=false,near=false
+ function library(){
+   if(loaded||!near||root.dataset.view==='recruit')return
+   loaded=true
+   const script=document.createElement('script')
+   script.src='library.js'
+   document.body.append(script)
+ }
+ const observe=new IntersectionObserver(([entry])=>{
+   near=entry.isIntersecting
+   library()
+ },{rootMargin:'550px'})
+ observe.observe(document.querySelector('#work'))
+ let stored
+ try{stored=localStorage.getItem('portfolio-view')}catch{}
+ function apply(view){
+   const quick=view==='recruit'
+   root.dataset.view=quick?'recruit':'manga'
+   mode.textContent=quick?tr('Manga view','Vista manga'):tr('Recruiter view','Vista reclutador')
+   document.querySelector('#cv').href='resume.html?lang='+tr('en','es')+'&view='+root.dataset.view
+   library()
+ }
+ apply(params.get('view')||stored)
+ mode.onclick=()=>{
+   apply(root.dataset.view==='recruit'?'manga':'recruit')
+   try{localStorage.setItem('portfolio-view',root.dataset.view)}catch{}
+   const u=new URL(location.href)
+   u.searchParams.set('view',root.dataset.view)
+   history.replaceState(null,'',u)
+ }
+ const hero=document.querySelector('.hero')
+ const breeze=document.createElement('div')
+ breeze.className='breeze'
+ breeze.setAttribute('aria-hidden','true')
+ for(let i=0;i<13;i++){
+   const petal=document.createElement('i')
+   petal.style.cssText='top:'+((i*37)%84)+'%;animation-delay:-'+i*2.37+'s;animation-duration:'+(7+i%6)+'s'
+   breeze.append(petal)
+ }
+ hero.append(breeze)
+ new IntersectionObserver(([e])=>breeze.hidden=!e.isIntersecting).observe(hero)
+ let audio
+ function rustle(){
+   if(!audio||sound.getAttribute('aria-pressed')!=='true'||root.dataset.view==='recruit')return
+   const buffer=audio.createBuffer(1,Math.floor(audio.sampleRate*.26),audio.sampleRate)
+   const data=buffer.getChannelData(0)
+   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/data.length)**2
+   const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain()
+   source.buffer=buffer
+   filter.type='bandpass'
+   filter.frequency.setValueAtTime(2700,audio.currentTime)
+   filter.frequency.exponentialRampToValueAtTime(600,audio.currentTime+.26)
+   gain.gain.value=.085
+   source.connect(filter).connect(gain).connect(audio.destination)
+   source.start()
+ }
+ sound.onclick=()=>{
+   audio??=new AudioContext()
+   audio.resume()
+   sound.setAttribute('aria-pressed',String(sound.getAttribute('aria-pressed')!=='true'))
+   rustle()
+ }
+ new MutationObserver(rustle).observe(reader,{childList:true,subtree:true})
+ if(es)document.title='Carlos Chile | IA aplicada y desarrollo full-stack'
+ if(location.hostname==='carlos-chile-portfolio.vercel.app'&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){
+   window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}
+   window.va('beforeSend',e=>{e.url=location.origin+location.pathname;return e})
+   const script=document.createElement('script')
+   script.src='/_vercel/insights/script.js'
+   document.head.append(script)
+ }
+})()

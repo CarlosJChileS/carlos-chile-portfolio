@@ -2,24 +2,24 @@ const caseStudies = [
   {
     en: [
       'Insurance analysts needed to identify suspicious claims while retaining context across review sessions.',
-      'Added persistent assistant chat history and PDF case reports so analysts could resume investigations and share findings.',
+      'I saved each conversation so an analyst can reopen a claim with its history intact. I also added PDF reports to share findings with the review team.',
       'React and TypeScript frontend with FastAPI services.'
     ],
     es: [
       'Los analistas de seguros necesitaban detectar reclamos sospechosos y conservar el contexto entre sesiones.',
-      'Añadí historial persistente del asistente e informes PDF para retomar investigaciones y compartir hallazgos.',
+      'Guardé las conversaciones para que el analista pueda reabrir cada reclamo con su historial. También añadí informes PDF para compartir los hallazgos con el equipo de revisión.',
       'Interfaz con React y TypeScript, conectada a servicios FastAPI.'
     ]
   },
   {
     en: [
       'The thesis needed to make regional differences in technology access understandable from INEC and World Bank data.',
-      'Adapted trend charts and the correlation explorer to load static datasets independently of the API.',
+      'I changed two views, trend charts and the correlation explorer, to load static datasets. Readers can explore both before the API responds.',
       'React dashboard, FastAPI and Python data processing.'
     ],
     es: [
       'La tesis necesitaba explicar las diferencias regionales de acceso a la tecnología con datos del INEC y del Banco Mundial.',
-      'Adapté los gráficos de tendencias y el explorador de correlaciones para cargar datos estáticos sin depender de la API.',
+      'Adapté dos vistas para que carguen datos estáticos. Así se pueden consultar las tendencias y explorar correlaciones sin esperar la respuesta de la API.',
       'Panel en React, FastAPI y procesamiento de datos con Python.'
     ]
   },
@@ -62,12 +62,12 @@ const caseStudies = [
   {
     en: [
       'Developers needed to translate Ecuadorian data-governance obligations into concrete technical controls and follow-up work.',
-      'Built a local MCP server that maps documented requirements to controls and tracks remediation tasks.',
+      'I built a local MCP server with 13 tools and two prompts. Development teams can map requirements to controls, review findings and track corrective work.',
       'TypeScript Model Context Protocol server over stdio.'
     ],
     es: [
       'Los desarrolladores necesitaban convertir obligaciones ecuatorianas de gobernanza de datos en controles técnicos y tareas de seguimiento.',
-      'Desarrollé un servidor MCP local que relaciona requisitos documentados con controles y permite dar seguimiento a correcciones.',
+      'Desarrollé un servidor MCP local con 13 herramientas y dos prompts. El equipo puede relacionar cada requisito con controles, revisar hallazgos y dar seguimiento a las correcciones.',
       'Servidor Model Context Protocol en TypeScript mediante stdio.'
     ]
   }

@@ -20,8 +20,12 @@ h3,.tech{font-size:10.5pt;display:inline}
 article h3:after{content:" | "}
 a{font-weight:400}
 }
+@media screen{header{height:auto;padding:18px 0;flex-wrap:wrap}header a,header button{padding:8px 0}h1{line-height:1.1}body{padding-inline:10px}}
+@media print{body{font-size:10pt}h2{margin-top:5pt}article,#jobs article{break-inside:avoid;padding:2pt 0}}
+@media screen{.resume-tools{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0}.resume-tools a{color:#075b54;border:1px solid;padding:6px}article a{color:#075b54}#projects h3{display:block}#jobs article{scroll-margin-top:12px}}
+@media print{.resume-tools,.inspect-project{display:none}}
 </style><body class="resume">
-<header><a id="cv" href="index.html" data-es="← Portafolio">← Portfolio</a><a id="pdf" href="Carlos-Chile-en.pdf" download data-es="Descargar PDF">Download PDF</a><button id="lang">ES</button></header>
+<header><a id="cv" href="index.html" data-es="← Portafolio">← Portfolio</a><a id="pdf" href="Carlos-Chile-en.pdf" download data-es="Descargar PDF">Download ATS-friendly PDF</a><button id="lang">ES</button><button id="print-cv" type="button" data-es="Imprimir / Guardar PDF">Print / Save PDF</button></header>
 <h1>Carlos Chile</h1><p data-es="Desarrollador de IA aplicada y full-stack · Manta, Ecuador">Applied AI &amp; Full-Stack Developer · Manta, Ecuador</p>
 <a href="mailto:carloschilesilva@gmail.com">carloschilesilva@gmail.com</a> · <a href="https://github.com/CarlosJChileS">github.com/CarlosJChileS</a>
 <p><a href="https://carlos-chile-portfolio.vercel.app">carlos-chile-portfolio.vercel.app</a> | <a href="https://www.linkedin.com/in/carloschile/">linkedin.com/in/carloschile</a></p>
@@ -31,4 +35,25 @@ a{font-weight:400}
 <p>Backend &amp; SQL | C#, .NET, ASP.NET Core, Python, FastAPI, Node.js, PostgreSQL, SQL Server, Supabase</p>
 <p>Frontend | JavaScript, TypeScript, React, Next.js, Blazor Server</p>
 <p>Testing &amp; CI/CD | Playwright, pytest, NUnit, Git, Docker, GitHub Actions, Azure</p>
-<h2 data-es="Experiencia profesional">Professional experience</h2><div id="jobs"></div><h2 data-es="Proyectos destacados">Selected work</h2><div id="projects"></div><h2 data-es="Formación">Education</h2><p data-es="Ingeniería de Software · Universidad Laica Eloy Alfaro de Manabí · 2023 – actualidad">Software Engineering · Universidad Laica Eloy Alfaro de Manabí · 2023 – present</p><h2 data-es="Certificaciones y formación complementaria">Certifications and training</h2><p>Scrum Foundation Professional Certification (SFPC) | IBM Data Classification (2025)</p><p>Google Cloud (2026) | Deploy Multi-Agent Architectures | Engineer AI Agents with ADK</p><script src="content.js"></script></body></html>
+<p data-es="Idiomas · Español e inglés B1">Languages · Spanish and English B1</p><h2 data-es="Experiencia profesional">Professional experience</h2><div id="jobs"></div><h2 data-es="Proyectos destacados">Selected work</h2><div id="projects"></div><h2 data-es="Formación">Education</h2><p data-es="Ingeniería de Software · Universidad Laica Eloy Alfaro de Manabí · 2023 – actualidad">Software Engineering · Universidad Laica Eloy Alfaro de Manabí · 2023 – present</p><h2 data-es="Certificaciones y formación complementaria">Certifications and training</h2><p>Scrum Foundation Professional Certification (SFPC) | IBM Data Classification (2025)</p><p>Google Cloud (2026) | Deploy Multi-Agent Architectures | Engineer AI Agents with ADK</p><script src="content.js"></script><script>document.querySelector("#print-cv").addEventListener("click",()=>window.print())</script><script>
+const refs=['rastroseguro','brecha','exposia']
+document.querySelectorAll('#projects article').forEach((item,i)=>{
+  const link=document.createElement('a')
+  link.className='inspect-project'
+  link.href='./?lang='+tr('en','es')+'#chapter-'+refs[i]
+  link.textContent=tr('View case study','Ver caso')+' ↗'
+  item.append(link)
+})
+const nav=document.createElement('nav')
+nav.className='resume-tools'
+document.querySelectorAll('h2').forEach((heading,i)=>{
+  heading.id='resume-'+i
+  const a=document.createElement('a')
+  a.href='#'+heading.id
+  a.textContent=heading.textContent
+  nav.append(a)
+})
+document.querySelector('h2').before(nav)
+document.querySelector('#cv').href='./'+location.search
+</script></body></html>
+

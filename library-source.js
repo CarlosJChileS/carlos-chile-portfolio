@@ -8,7 +8,7 @@ async function enhance(){
  const canvas=document.createElement('canvas')
  canvas.setAttribute('aria-hidden','true')
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
- const [{scene},atlas,city]=await Promise.all([new GLTFLoader().loadAsync('library.glb'),new T.TextureLoader().loadAsync('covers.png'),new T.TextureLoader().loadAsync('citadel.png'),document.fonts.ready])
+ const [{scene},atlas,city]=await Promise.all([new GLTFLoader().loadAsync('library.glb'),new T.TextureLoader().loadAsync('covers.webp'),new T.TextureLoader().loadAsync('citadel.webp'),document.fonts.ready])
  const dyes={'0':0x98162e,'1':0x302036,'2':0x661429,'3':0x261726,'4':0x851c29,Walnut:0x28151f,Brass:0xdf9d68}
  scene.traverse(o=>{
    if(o.isMesh && Object.hasOwn(dyes,o.material.name))o.material.color.setHex(dyes[o.material.name])
@@ -16,6 +16,21 @@ async function enhance(){
  const rim=new T.DirectionalLight(0xff193a,2.4)
  rim.position.set(1,2,-4)
  scene.add(rim)
+ const light=new T.PointLight(0xffbb87,0,8,2)
+ scene.add(light)
+ if(!matchMedia('(pointer:coarse)').matches){
+   renderer.shadowMap.enabled=true
+   sunShadows()
+ }
+ function sunShadows(){
+   rim.castShadow=true
+   rim.position.set(3,7,-5)
+   Object.assign(rim.shadow.camera,{left:-11,right:11,top:8,bottom:-8,near:.1,far:26})
+   rim.shadow.camera.updateProjectionMatrix()
+   rim.shadow.mapSize.set(1024,1024)
+   rim.shadow.normalBias=.035
+   scene.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=o.material.name!=='Walnut'}})
+ }
  const camera=new T.OrthographicCamera(-8.5,8.5,3.65,-3.65,.1,60)
  camera.position.set(0,3.6,25)
  camera.lookAt(0,0,0)
@@ -128,6 +143,9 @@ async function enhance(){
      book.hinge.rotation.y=-3.02*open
      if(t!==goal)request()
    })
+   const lit=books[selected]
+   light.intensity=lit?lit.t*5:0
+   if(lit)light.position.set(lit.body.position.x,2.8,5)
    renderer.render(scene,camera)
  }
  const stage=document.createElement('div')
