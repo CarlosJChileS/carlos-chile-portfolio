@@ -13,7 +13,37 @@
  controls.prepend(mode,sound)
  const actions=document.querySelector('.hero .actions')
  const pdf='Carlos-Chile-'+tr('en','es')+'.pdf'
- actions.insertAdjacentHTML('beforeend',`<a id="direct-contact" href="mailto:carloschilesilva@gmail.com">${tr('Contact me','Contactar')} ↗</a><a class="quick-pdf" href="${pdf}" download>CV PDF ↓</a>`)
+ actions.insertAdjacentHTML('beforeend',`<a id="direct-contact" href="mailto:carloschilesilva@gmail.com">${tr('Contact me','Contactar')} ↗</a><a class="quick-pdf" href="${pdf}" download>${tr('Download résumé (PDF)','Descargar CV (PDF)')} ↓</a>`)
+ for(const chapter of chapters){
+   const details=document.createElement('details')
+   details.className='project-case'
+   const summary=document.createElement('summary')
+   summary.textContent=tr('Project details','Detalles del proyecto')
+   const facts=document.createElement('dl')
+   const fields=[
+     [tr('Context','Contexto'),chapter.challenge],
+     [tr('My contribution','Mi aporte'),chapter.contribution],
+     [tr('Technologies','Tecnologías'),chapter.tech],
+     [tr('Architecture','Arquitectura'),chapter.architecture]
+   ]
+   for(const [label,value] of fields){
+     if(!value)continue
+     const term=document.createElement('dt')
+     const description=document.createElement('dd')
+     term.textContent=label
+     description.textContent=value
+     facts.append(term,description)
+   }
+   details.append(summary,facts)
+   chapter.row.querySelector('.links').before(details)
+ }
+ const featuredCase=document.querySelector('.rastro-actions a')
+ featuredCase.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+   event.preventDefault()
+   readerOrigin=featuredCase
+   navigateChapter(chapters.findIndex(chapter=>chapter.id==='rastroseguro'))
+ })
  document.querySelector('nav').id='nav'
  const menu=document.createElement('button')
  menu.id='menu'
@@ -43,19 +73,20 @@
    library()
  },{rootMargin:'550px'})
  observe.observe(document.querySelector('#work'))
- let stored
- try{stored=localStorage.getItem('portfolio-view')}catch{}
  function apply(view){
-   const quick=view==='recruit'
+   const quick=view!=='manga'
    root.dataset.view=quick?'recruit':'manga'
    mode.textContent=quick?tr('Manga view','Vista manga'):tr('Recruiter view','Vista reclutador')
    document.querySelector('#cv').href='resume.html?lang='+tr('en','es')+'&view='+root.dataset.view
+   chapters.forEach(({anchor,name},index)=>{
+     anchor.textContent=(quick?tr('Full case study','Caso completo'):chapterWord+' '+number(index))+' →'
+     anchor.setAttribute('aria-label',anchor.textContent+' · '+name)
+   })
    library()
  }
- apply(params.get('view')||stored)
+ apply(params.get('view'))
  mode.onclick=()=>{
    apply(root.dataset.view==='recruit'?'manga':'recruit')
-   try{localStorage.setItem('portfolio-view',root.dataset.view)}catch{}
    const u=new URL(location.href)
    u.searchParams.set('view',root.dataset.view)
    history.replaceState(null,'',u)

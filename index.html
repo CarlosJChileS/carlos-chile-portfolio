@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-view="recruit"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/mark.svg">
 <link rel="canonical" href="https://carlos-chile-portfolio.vercel.app/">
 <link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/?lang=es">
@@ -18,20 +18,40 @@
 <meta name="description" content="Carlos Chile builds AI tools for fraud review and speech analysis, and web apps with Python, FastAPI, C#/.NET and React. Open to remote roles.">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio.css"><link rel="stylesheet" href="manga.css">
 <link rel="stylesheet" href="evidence.css"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="recruit.css">
-<body><script>try{document.documentElement.dataset.view=new URLSearchParams(location.search).get('view')||localStorage.getItem('portfolio-view')||'manga'}catch{}</script><a class="skip" href="#main" data-es="Ir al contenido">Skip to content</a><header><a class="brand" href="#"><svg width="39" height="31" viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="5"><path d="M22 4H13a11 11 0 0 0 0 22h6M39 4H29a11 11 0 0 0 0 22h10"/></svg>Carlos Chile</a>
-<nav><a href="#experience" data-es="Experiencia">Experience</a><a href="#lab" data-es="Lab IA">AI Lab</a><a href="#work" data-es="Proyectos">Projects</a><a href="#skills" data-es="Tecnologías">Tech stack</a><a href="#team" data-es="En equipo">Teamwork</a><a href="#about" data-es="Sobre mí">About</a><a href="#achievements" data-es="Logros">Awards</a><a href="#education" data-es="Formación">Education</a><a href="#contact" data-es="Contacto">Contact</a></nav>
+<body><script>try{document.documentElement.dataset.view=new URLSearchParams(location.search).get('view')==='manga'?'manga':'recruit'}catch{}</script><a class="skip" href="#main" data-es="Ir al contenido">Skip to content</a><header><a class="brand" href="#"><svg width="39" height="31" viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="5"><path d="M22 4H13a11 11 0 0 0 0 22h6M39 4H29a11 11 0 0 0 0 22h10"/></svg>Carlos Chile</a>
+<nav aria-label="Portfolio"><a href="#experience" data-es="Experiencia">Experience</a><a href="#lab" data-es="Lab IA">AI Lab</a><a href="#work" data-es="Proyectos">Projects</a><a href="#skills" data-es="Tecnologías">Tech stack</a><a href="#team" data-es="En equipo">Teamwork</a><a href="#about" data-es="Sobre mí">About</a><a href="#achievements" data-es="Logros">Awards</a><a href="#education" data-es="Formación">Education</a><a href="#contact" data-es="Contacto">Contact</a></nav>
 <div class="header-controls"><button id="theme" aria-pressed="false"><span aria-hidden="true">◐</span> <span>Dark mode</span></button><button id="lang" aria-label="Español / English">EN / ES</button></div></header><script src="theme.js"></script>
 <main id="main"><section class="hero"><div class="intro">
 <small><i></i><span data-es="Disponible para trabajo remoto">Available for remote work</span></small>
 <h1>Carlos <span>Chile</span></h1>
 <h2 data-es="IA aplicada y desarrollo full-stack">Applied AI &amp; Full-Stack Developer</h2>
-<p data-es="Desarrollo APIs y aplicaciones con Python, FastAPI, .NET y React. En RastroSeguro implementé el historial de investigación y los informes PDF para analistas de fraude.">I build APIs and web apps with Python, FastAPI, .NET and React. For RastroSeguro, I implemented investigation history and PDF reports for fraud analysts.</p>
-<div class="actions"><a class="cta" href="#experience"><span data-es="Experiencia">Experience</span> ↓</a><a href="#work" data-es="Proyectos ↓">Projects ↓</a><a href="https://github.com/CarlosJChileS">GitHub ↗</a><a id="cv" href="resume.html" data-es="Ver CV ↗">Résumé ↗</a></div></div>
+<p data-es="Desarrollo aplicaciones web y herramientas de IA aplicada con Python, .NET y React.">I build web applications and applied AI tools with Python, .NET and React.</p>
+<div class="actions"><a id="cv" class="cta" href="resume.html" data-es="Ver CV">View résumé</a><a href="#work" data-es="Ver proyectos">View projects</a><a href="https://github.com/CarlosJChileS">GitHub ↗</a></div></div>
 <div class="cover"><figure><button class="portrait" aria-pressed="false">
 <img src="carlos-crimson.webp" alt="Carlos Chile" width="1254" height="1254" fetchpriority="high">
 <img class="photo" src="carlos.jpg" alt="" width="460" height="460">
 <span data-es="Foto original">Original photo</span>
-</button></figure></div></section>
+</button></figure></div><img class="profile-photo" src="carlos.jpg" alt="Carlos Chile" width="460" height="460"></section>
+<section class="rastro-feature" aria-labelledby="rastro-heading">
+<div class="rastro-copy">
+<small data-es="Finalista · Viamatica HackIAthon 2026">Finalist · Viamatica HackIAthon 2026</small>
+<h2 id="rastro-heading">RastroSeguro</h2>
+<p data-es="Implementé el historial del asistente para retomar investigaciones y los informes PDF para compartir hallazgos con el equipo.">I built assistant history to resume investigations and PDF reports to share findings with the team.</p>
+<div class="rastro-actions">
+<a href="#chapter-rastroseguro" data-es="Ver el caso">View case study</a>
+<a href="https://github.com/Marcwos/RastroSeguro_hackIAthon/commits?author=CarlosJChileS" data-es="Ver mi código ↗">See my code ↗</a>
+</div></div>
+<div class="rastro-previews">
+<a href="shots/rastro-historial.webp"><img src="shots/rastro-historial.webp" alt="" width="379" height="118"><span data-es="Historial del asistente">Assistant history</span></a>
+<a href="shots/rastro-informe.webp"><img src="shots/rastro-informe.webp" alt="" width="893" height="1263"><span data-es="Informe PDF">PDF report</span></a>
+<small class="rastro-caption" data-es="Capturas con datos de demostración">Screenshots with demo data</small>
+</div>
+</section>
+<dl class="profile-facts">
+<div><dt data-es="Ubicación">Location</dt><dd>Manta, Ecuador</dd></div>
+<div><dt data-es="Áreas de trabajo">Focus areas</dt><dd data-es="IA aplicada, APIs y desarrollo web">Applied AI, APIs and web development</dd></div>
+<div><dt data-es="Idiomas">Languages</dt><dd data-es="Español e inglés B1">Spanish and English B1</dd></div>
+</dl>
 <aside><strong data-es="Finalista · Viamatica HackIAthon 2026">Finalist · Viamatica HackIAthon 2026</strong><a href="#lab" data-es="Ver mi aporte y el código ↓">See my contribution and code ↓</a></aside>
 <section id="experience"><h2 data-es="Experiencia profesional">Professional experience</h2><div id="jobs"></div></section>
 <section id="work"><h2 data-es="Proyectos destacados">Featured projects</h2><div id="projects"></div></section>

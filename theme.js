@@ -3,7 +3,7 @@ const toggle=document.querySelector('#theme')
 let chosen
 try{chosen=localStorage.getItem('portfolio-theme')}catch{}
 function applyTheme(){
- const dark=(chosen || (preference.matches?'dark':'light'))==='dark'
+ const dark=(chosen || (preference.matches ? 'dark' : 'light')) === 'dark'
  document.documentElement.dataset.theme=dark?'dark':'light'
  const spanish=new URLSearchParams(location.search).get('lang')==='es'
  toggle.removeAttribute('aria-pressed')

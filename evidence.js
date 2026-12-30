@@ -70,6 +70,16 @@
     tr('I built university applications and REST APIs backed by relational databases.','Desarrollé aplicaciones universitarias y APIs REST conectadas a bases de datos relacionales.')
   ]
   document.querySelectorAll('#jobs article').forEach((item,i)=>{
+    const position=item.querySelector('strong')
+    const role=document.createElement('h3')
+    role.className='job-role'
+    role.textContent=position.textContent
+    position.remove()
+    const employer=item.querySelector('h3')
+    const organization=document.createElement('span')
+    organization.className='job-employer'
+    organization.textContent=employer.textContent
+    employer.replaceWith(role,organization)
     item.querySelector('p').textContent=outcomes[i]
     const stack=document.createElement('div')
     stack.className='engine-stack'

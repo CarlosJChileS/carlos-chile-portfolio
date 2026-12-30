@@ -24,9 +24,16 @@ a{font-weight:400}
 @media print{body{font-size:10pt}h2{margin-top:5pt}article,#jobs article{break-inside:avoid;padding:2pt 0}}
 @media screen{.resume-tools{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0}.resume-tools a{color:#075b54;border:1px solid;padding:6px}article a{color:#075b54}#projects h3{display:block}#jobs article{scroll-margin-top:12px}}
 @media print{.resume-tools,.inspect-project{display:none}}
+@media screen and (prefers-color-scheme:dark){
+html{color-scheme:dark;background:#10151d;color:#f1f5fa}
+p,article p{color:#c0ccda}
+h2,button,time,.tech,.resume-tools a,article a,a:hover,button:hover{color:#a8d2f5}
+header,article{border-color:#394a60}
+}
+@media print{html{color-scheme:light;background:white}}
 </style><body class="resume">
-<header><a id="cv" href="index.html" data-es="← Portafolio">← Portfolio</a><a id="pdf" href="Carlos-Chile-en.pdf" download data-es="Descargar PDF">Download ATS-friendly PDF</a><button id="lang">ES</button><button id="print-cv" type="button" data-es="Imprimir / Guardar PDF">Print / Save PDF</button></header>
-<h1>Carlos Chile</h1><p data-es="Desarrollador de IA aplicada y full-stack · Manta, Ecuador">Applied AI &amp; Full-Stack Developer · Manta, Ecuador</p>
+<header><a id="cv" href="index.html" data-es="← Portafolio">← Portfolio</a><a id="pdf" href="Carlos-Chile-en.pdf" download data-es="Descargar CV (PDF)">Download ATS-friendly PDF</a><button id="lang">ES</button><button id="print-cv" type="button" data-es="Imprimir / Guardar PDF">Print / Save PDF</button></header>
+<main><h1>Carlos Chile</h1><p data-es="Desarrollador de IA aplicada y full-stack · Manta, Ecuador">Applied AI &amp; Full-Stack Developer · Manta, Ecuador</p>
 <a href="mailto:carloschilesilva@gmail.com">carloschilesilva@gmail.com</a> · <a href="https://github.com/CarlosJChileS">github.com/CarlosJChileS</a>
 <p><a href="https://carlos-chile-portfolio.vercel.app">carlos-chile-portfolio.vercel.app</a> | <a href="https://www.linkedin.com/in/carloschile/">linkedin.com/in/carloschile</a></p>
 <h2 data-es="Perfil profesional">Professional summary</h2>
@@ -35,7 +42,7 @@ a{font-weight:400}
 <p>Backend &amp; SQL | C#, .NET, ASP.NET Core, Python, FastAPI, Node.js, PostgreSQL, SQL Server, Supabase</p>
 <p>Frontend | JavaScript, TypeScript, React, Next.js, Blazor Server</p>
 <p>Testing &amp; CI/CD | Playwright, pytest, NUnit, Git, Docker, GitHub Actions, Azure</p>
-<p data-es="Idiomas · Español e inglés B1">Languages · Spanish and English B1</p><h2 data-es="Experiencia profesional">Professional experience</h2><div id="jobs"></div><h2 data-es="Proyectos destacados">Selected work</h2><div id="projects"></div><h2 data-es="Formación">Education</h2><p data-es="Ingeniería de Software · Universidad Laica Eloy Alfaro de Manabí · 2023 – actualidad">Software Engineering · Universidad Laica Eloy Alfaro de Manabí · 2023 – present</p><h2 data-es="Certificaciones y formación complementaria">Certifications and training</h2><p>Scrum Foundation Professional Certification (SFPC) | IBM Data Classification (2025)</p><p>Google Cloud (2026) | Deploy Multi-Agent Architectures | Engineer AI Agents with ADK</p><script src="content.js"></script><script>document.querySelector("#print-cv").addEventListener("click",()=>window.print())</script><script>
+<p data-es="Idiomas · Español e inglés B1">Languages · Spanish and English B1</p><h2 data-es="Experiencia profesional">Professional experience</h2><div id="jobs"></div><h2 data-es="Proyectos destacados">Selected work</h2><div id="projects"></div><h2 data-es="Formación">Education</h2><p data-es="Ingeniería de Software · Universidad Laica Eloy Alfaro de Manabí · 2023 – actualidad">Software Engineering · Universidad Laica Eloy Alfaro de Manabí · 2023 – present</p><h2 data-es="Certificaciones y formación complementaria">Certifications and training</h2><p>Scrum Foundation Professional Certification (SFPC) | IBM Data Classification (2025)</p><p>Google Cloud (2026) | Deploy Multi-Agent Architectures | Engineer AI Agents with ADK</p></main><script src="content.js"></script><script>document.querySelector("#print-cv").addEventListener("click",()=>window.print())</script><script>
 const refs=['rastroseguro','brecha','exposia']
 document.querySelectorAll('#projects article').forEach((item,i)=>{
   const link=document.createElement('a')
