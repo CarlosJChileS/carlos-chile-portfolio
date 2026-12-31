@@ -44,9 +44,12 @@
    readerOrigin=featuredCase
    navigateChapter(chapters.findIndex(chapter=>chapter.id==='rastroseguro'))
  })
- document.querySelector('nav').id='nav'
+ const navigation=document.querySelector('header nav')
+ navigation.id='nav'
+ navigation.setAttribute('aria-label',tr('Main navigation','Navegación principal'))
  const menu=document.createElement('button')
  menu.id='menu'
+ menu.type='button'
  menu.textContent=tr('Menu','Menú')
  menu.setAttribute('aria-controls','nav')
  menu.setAttribute('aria-expanded','false')
@@ -56,9 +59,23 @@
    document.querySelector('header').classList.toggle('expanded',on)
  }
  menu.onclick=()=>expand(menu.getAttribute('aria-expanded')!=='true')
- document.querySelector('nav').addEventListener('click',()=>expand(false))
+ navigation.addEventListener('click',event=>{
+   const link=event.target.closest('a[href^="#"]')
+   if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+   expand(false)
+   const target=document.getElementById(link.hash.slice(1))
+   if(target){
+     event.preventDefault()
+     if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+     originHash=link.hash
+     const heading=target.querySelector('h2')||target
+     heading.tabIndex=-1
+     heading.focus({preventScroll:true})
+     target.scrollIntoView()
+   }
+ })
  document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){expand(false);menu.focus()}
+   if(!e.defaultPrevented&&e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){expand(false);menu.focus()}
  })
  let loaded=false,near=false
  function library(){

@@ -34,6 +34,12 @@ p,article p{color:#c0ccda}
 h2,button,time,.tech,.resume-tools a,article a,a:hover,button:hover{color:#a8d2f5}
 header,article{border-color:#394a60}
 }
+@media screen{
+.resume #projects .links{flex-wrap:wrap;gap:6px 16px}
+.resume #projects :is(.links a,.inspect-project){display:inline-flex;align-items:center;min-height:32px}
+.resume :focus-visible{outline:3px solid #235780;outline-offset:3px}
+}
+@media screen and (prefers-color-scheme:dark){.resume :focus-visible{outline-color:#a8d2f5}}
 @media print{html{color-scheme:light;background:white}}
 </style><body class="resume">
 <header><a id="cv" href="index.html" data-es="← Portafolio">← Portfolio</a><a id="pdf" href="Carlos-Chile-en.pdf" download data-es="Descargar CV (PDF)">Download ATS-friendly PDF</a><button id="lang">ES</button><button id="print-cv" type="button" data-es="Imprimir / Guardar PDF">Print / Save PDF</button></header>

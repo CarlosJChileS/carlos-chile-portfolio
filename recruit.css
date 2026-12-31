@@ -322,3 +322,45 @@ html[data-view=recruit] #jobs :is(.job-employer,time){font:500 14px/1.35 system-
 @media(max-width:600px){
   .case-story{grid-template-columns:1fr}
 }
+/* Professional landing layout with the featured work beside the profile. */
+[data-view=recruit] .rastro-feature{--case-accent:#087c74}
+[data-view=recruit][data-theme=dark] .rastro-feature{--case-accent:#79e1d1}
+[data-view=recruit] .rastro-copy small{color:var(--case-accent)}
+[data-view=recruit] .rastro-previews a::after{pointer-events:none}
+[data-view=recruit] .skip:focus{left:4%;top:8px;color:var(--ink);border:2px solid var(--accent);border-radius:6px}
+[data-view=recruit] main:focus{outline:none}
+[data-view=recruit] nav a{display:inline-flex;align-items:center;min-height:30px}
+[data-view=recruit] :is(.rastro-actions,.evidence-links,.links) a{min-height:36px}
+[data-view=recruit] :is(.evidence-links,.links) a{display:inline-flex;align-items:center}
+[data-view=recruit] #projects .read-link,
+[data-view=recruit] .project-directory-link{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+@media(min-width:960px){
+  [data-view=recruit] body:not(.resume)>main{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:16px;align-items:start;
+  }
+  [data-view=recruit] body:not(.resume)>main>*{grid-column:1/-1;min-width:0}
+  html[data-view=recruit] body:not(.resume)>main>.hero{
+    grid-column:1;min-height:0;height:100%;margin:0;
+    grid-template-columns:minmax(0,1fr) minmax(85px,23%);gap:14px;padding:24px;
+  }
+  html[data-view=recruit] body:not(.resume)>main>.rastro-feature{
+    grid-column:2;align-self:stretch;margin:0;grid-template-columns:minmax(0,1fr);
+    gap:12px;padding:20px 22px;border-top:3px solid var(--case-accent);
+  }
+  [data-view=recruit] body:not(.resume)>main{padding-top:22px}
+  html[data-view=recruit] .hero h1{font-size:clamp(43px,4.6vw,65px)}
+  html[data-view=recruit] .hero h2{font-size:clamp(20px,2vw,27px)}
+  html[data-view=recruit] .hero .actions a{min-height:36px}
+  html[data-view=recruit] .hero .actions{gap:6px 12px}
+  [data-view=recruit] .rastro-previews img{height:94px}
+}
+@media(pointer:coarse){
+  [data-view=recruit] :is(#menu,#view-mode,#theme,#lang){min-height:42px}
+  [data-view=recruit] header nav a{min-height:44px}
+  [data-view=recruit] .project-case summary{min-height:44px}
+}
+@media(forced-colors:active){
+  [data-view=recruit] :focus-visible{outline-color:Highlight}
+  [data-view=recruit] :is(.rastro-actions,.hero .actions) a{border-color:LinkText}
+}

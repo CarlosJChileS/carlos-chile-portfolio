@@ -27,8 +27,9 @@ const tr=(a,b)=>es?b:a
 document.documentElement.lang=tr('en','es')
 document.querySelectorAll('[data-es]').forEach(el=>{if(es)el.textContent=el.dataset.es})
 const lang=document.querySelector('#lang')
-lang.textContent=tr('EN / ES','ES / EN')
-lang.setAttribute('aria-label',tr('Cambiar a español','Switch to English'))
+lang.textContent=tr('Español','English')
+lang.lang=tr('es','en')
+lang.removeAttribute('aria-label')
 lang.onclick=()=>location.search=es?'':'?lang=es'
 document.querySelector('#cv').href+=location.search
 const resume=document.body.classList.contains('resume')

@@ -187,9 +187,9 @@ function renderChapter(index,fromEnd=false){
         <div class="sources">${links}<a href="${tr('projects','proyectos')}/${chapter.id}.html">${tr('Open shareable page','Abrir página para compartir')} ↗</a></div>
         <h3>${tr('Screenshots','Capturas')}</h3>
         <div class="case-gallery">${images.map((img,i)=>`
-          <button class="frame" aria-label="${tr('Enlarge','Ampliar')} · ${img.name}">
+          <button class="frame" type="button" aria-haspopup="dialog">
             <img src="${img.src}" alt="" loading="lazy">
-            <span>${i?img.name.split(' · ').pop():tr('Overview','Vista general')} ⤢</span>
+            <span>${i?img.name.split(' · ').pop():tr('Overview','Vista general')} <b aria-hidden="true">⤢</b></span>
           </button>`).join('')}</div>
       </div></div>`
     reader.querySelector('.close-book').onclick=closeChapter
