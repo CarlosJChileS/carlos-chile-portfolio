@@ -50,7 +50,7 @@ function alternates(slug, xml = false) {
 function html(lang, slug, title, description, body, image = 'share.jpg') {
   const other = lang === 'en' ? 'es' : 'en'
   const url = origin + '/' + pagePath(lang, slug)
-  const home = lang === 'es' ? '../?lang=es' : '../'
+  const home = lang === 'es' ? '../index-es.html' : '../'
   const e = escape
   return `<!doctype html>
 <html lang="${lang}">
@@ -80,8 +80,8 @@ ${alternates(slug)}
 }
 
 const sitemap = [
-  [origin + '/', 'en', origin + '/?lang=es'],
-  [origin + '/?lang=es', 'es', origin + '/'],
+  [origin + '/', 'en', origin + '/index-es.html'],
+  [origin + '/index-es.html', 'es', origin + '/'],
   [origin + '/resume.html', 'en', origin + '/resume.html?lang=es'],
   [origin + '/resume.html?lang=es', 'es', origin + '/resume.html']
 ].map(([url, lang, other]) => `<url><loc>${url}</loc>
@@ -96,8 +96,8 @@ const spanishHome = readFileSync(join(root, 'index.html'), 'utf8')
   .replace(/(<([\w-]+)\b[^>]*\bdata-es="([^"]*)"[^>]*>)([^<]*)(<\/\2>)/g,
     (_, opening, tag, spanish, english, closing) => opening + escape(spanish.replace(/&amp;/g, '&')) + closing)
   .replace(/<title>[^<]+<\/title>/, '<title>' + spanishTitle + '</title>')
-  .replace(/(rel="canonical" href=")[^"]*/, '$1' + origin + '/?lang=es')
-  .replace(/(property="og:url" content=")[^"]*/, '$1' + origin + '/?lang=es')
+  .replace(/(rel="canonical" href=")[^"]*/, '$1' + origin + '/index-es.html')
+  .replace(/(property="og:url" content=")[^"]*/, '$1' + origin + '/index-es.html')
   .replace(/(property="og:title" content=")[^"]*/, '$1' + spanishTitle)
   .replace(/((?:name="description"|property="og:description") content=")[^"]*/g, '$1' + spanishDescription)
   .replace('property="og:locale" content="en_US"', 'property="og:locale" content="es_EC"')

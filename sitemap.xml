@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>https://carlos-chile-portfolio.vercel.app/</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/"/>
-<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/?lang=es"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/index-es.html"/>
 </url>
-<url><loc>https://carlos-chile-portfolio.vercel.app/?lang=es</loc>
-<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/?lang=es"/>
+<url><loc>https://carlos-chile-portfolio.vercel.app/index-es.html</loc>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/index-es.html"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/"/>
 </url>
 <url><loc>https://carlos-chile-portfolio.vercel.app/resume.html</loc>

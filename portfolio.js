@@ -3,7 +3,13 @@ pdf.href=tr('Carlos-Chile-en.pdf','Carlos-Chile-es.pdf')
 pdf.download=''
 pdf.textContent=tr('Download résumé ↓','Descargar CV ↓')
 document.querySelector('#contact h2').after(pdf)
-lang.onclick=()=>{const u=new URL(location.href);u.searchParams.set('lang',es?'en':'es');location.href=u}
+lang.onclick=()=>{
+ const u=new URL(es?(location.protocol==='file:'?'index.html':'/'):'index-es.html',location.href)
+ u.search=location.search
+ u.searchParams.delete('lang')
+ u.hash=location.hash
+ location.href=u
+}
 
 const previews = []
 const shots = {
