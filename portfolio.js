@@ -70,6 +70,17 @@ document.querySelectorAll('#projects article,#teams article,#others article').fo
  }else row.firstElementChild.append(button)
 })
 
+const featuredPreviews=[...document.querySelectorAll('.rastro-previews a')]
+const featuredShots=featuredPreviews.map(link=>({name:link.textContent.trim(),src:link.href}))
+featuredPreviews.forEach((link,index)=>{
+ link.setAttribute('aria-haspopup','dialog')
+ link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  showShot(index,featuredShots)
+ })
+})
+
 const portrait = document.querySelector('.portrait')
 portrait.addEventListener('click', () => {
   const selected = portrait.getAttribute('aria-pressed') === 'true'

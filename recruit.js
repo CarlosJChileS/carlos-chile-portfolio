@@ -125,11 +125,4 @@
  }
  new MutationObserver(rustle).observe(reader,{childList:true,subtree:true})
  if(es)document.title='Carlos Chile | IA aplicada y desarrollo full-stack'
- if(location.hostname==='carlos-chile-portfolio.vercel.app'&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'){
-   window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}
-   window.va('beforeSend',e=>{e.url=location.origin+location.pathname;return e})
-   const script=document.createElement('script')
-   script.src='/_vercel/insights/script.js'
-   document.head.append(script)
- }
 })()

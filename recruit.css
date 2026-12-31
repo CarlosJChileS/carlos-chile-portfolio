@@ -282,3 +282,20 @@ html[data-view=recruit] #jobs :is(.job-employer,time){font:500 14px/1.35 system-
   html[data-view=recruit] .hero .actions .cta{padding:6px 10px}
   html[data-view=recruit] main .rastro-copy h2{margin:3px 0}
 }
+[data-view=recruit] .rastro-previews a{position:relative}
+[data-view=recruit] .rastro-previews a::after{
+  content:'⤢';position:absolute;inset:5px 5px auto auto;
+  padding:1px 5px;border-radius:4px;background:#182636;color:#fff;font-size:13px;
+}
+@keyframes profile-enter{
+  from{transform:translateY(6px)}
+  to{transform:translateY(0)}
+}
+@media(max-width:600px){
+  [data-view=recruit] .profile-facts div{
+    display:grid;grid-template-columns:minmax(0,98px) minmax(0,1fr);
+    gap:8px;padding:8px 12px;align-items:baseline;
+  }
+  [data-view=recruit] .profile-facts dd{margin:0;font-size:14px}
+  [data-view=recruit] .viewer>div:last-child{padding-inline:8px;gap:4px}
+}
