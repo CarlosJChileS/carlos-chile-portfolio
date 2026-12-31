@@ -15,7 +15,14 @@ const jobs=[
 ['Fábrica Manabita de Comercio','Aug 2026 – Oct 2026','Ago 2026 – oct 2026','Data entry & automation','Ingreso de datos y automatización','I automated repetitive calculations and form entry for shipping documents with JavaScript and Tampermonkey.','Automaticé cálculos repetitivos y el registro de datos de guías de remisión con JavaScript y Tampermonkey.'],
 ['METAPHONE','Jul 2025 – Aug 2026','Jul 2025 – ago 2026','WordPress developer','Desarrollador WordPress','I customized WordPress websites, structured content and implemented basic SEO.','Personalicé sitios WordPress, organicé contenidos y apliqué técnicas básicas de SEO.'],
 ['DIIT · ULEAM','Oct 2025 – Jul 2026','Oct 2025 – jul 2026','Full-stack developer intern','Pasante de desarrollo full-stack','I developed university applications and REST APIs with C#, ASP.NET Core, Blazor Server and relational databases.','Desarrollé aplicaciones universitarias y API REST con C#, ASP.NET Core, Blazor Server y bases de datos relacionales.']]
-const es=new URLSearchParams(location.search).get('lang')==='es'
+const contributions=[
+['Yapa','justinz12xd/HACKATON-TAWS','I connected voice recording to transcription and the finance agent. I tested both microphone permission outcomes with Playwright.','Conecté la grabación de voz con la transcripción y el agente financiero. Probé con Playwright los casos de permiso de micrófono concedido y denegado.'],
+['WatchHub','4NDR3S-01/ModeladoWatchub','I refactored the OMDb integration, added playback progress and worked on Stripe payments.','Refactoricé la integración con OMDb, añadí el progreso de reproducción y trabajé en los pagos con Stripe.'],
+['MedicIAna','justinz12xd/MedicIAna','I added severity levels to triage logic and tracked model token usage in chat and recommendations.','Añadí niveles de gravedad al triaje y métricas de consumo de tokens en el chat y las recomendaciones.'],
+['Aristóteles','justinz12xd/Arist-teles','I implemented chat session storage locally and integrated Supabase for sessions and messages.','Implementé el almacenamiento local de sesiones de chat e integré Supabase para gestionar sesiones y mensajes.'],
+['SIAP','marco-zambrano/SIAP--autocomplete-script','I added persistent settings and support for forms embedded across multiple frames.','Añadí persistencia al panel y soporte para formularios distribuidos en varios marcos de la página.'],
+['Dashboard Ambiental','DweskZ/Dashboard_Ambiental','I split the Vue frontend into modules and built the login and registration screens.','Organicé el frontend de Vue en módulos y desarrollé las pantallas de acceso y registro.']]
+const es=(new URLSearchParams(location.search).get('lang')||document.documentElement.lang)==='es'
 const tr=(a,b)=>es?b:a
 document.documentElement.lang=tr('en','es')
 document.querySelectorAll('[data-es]').forEach(el=>{if(es)el.textContent=el.dataset.es})
@@ -34,13 +41,6 @@ if(!resume){
 document.querySelector('#others').innerHTML=otherProjects.map(([name,repo,en,sp])=>
  `<article><h3>${name}</h3><p>${tr(en,sp)}</p><a href="https://github.com/CarlosJChileS/${repo}">${tr('Source','Código')} ↗</a></article>`
 ).join('')
-const contributions=[
-['Yapa','justinz12xd/HACKATON-TAWS','I connected voice recording to transcription and the finance agent. I tested both microphone permission outcomes with Playwright.','Conecté la grabación de voz con la transcripción y el agente financiero. Probé con Playwright los casos de permiso de micrófono concedido y denegado.'],
-['WatchHub','4NDR3S-01/ModeladoWatchub','I refactored the OMDb integration, added playback progress and worked on Stripe payments.','Refactoricé la integración con OMDb, añadí el progreso de reproducción y trabajé en los pagos con Stripe.'],
-['MedicIAna','justinz12xd/MedicIAna','I added severity levels to triage logic and tracked model token usage in chat and recommendations.','Añadí niveles de gravedad al triaje y métricas de consumo de tokens en el chat y las recomendaciones.'],
-['Aristóteles','justinz12xd/Arist-teles','I implemented chat session storage locally and integrated Supabase for sessions and messages.','Implementé el almacenamiento local de sesiones de chat e integré Supabase para gestionar sesiones y mensajes.'],
-['SIAP','marco-zambrano/SIAP--autocomplete-script','I added persistent settings and support for forms embedded across multiple frames.','Añadí persistencia al panel y soporte para formularios distribuidos en varios marcos de la página.'],
-['Dashboard Ambiental','DweskZ/Dashboard_Ambiental','I split the Vue frontend into modules and built the login and registration screens.','Organicé el frontend de Vue en módulos y desarrollé las pantallas de acceso y registro.']]
 document.querySelector('#teams').innerHTML=contributions.map(([name,path,a,b])=>`<article><div><h3>${name}</h3><small>${path}</small></div><p>${tr(a,b)}</p><a href="https://github.com/${path}/commits?author=CarlosJChileS">${tr('My commits','Mis commits')} ↗</a></article>`).join('')
 document.querySelectorAll('#projects h3').forEach((title,i)=>{
 const path=projects[i][1]

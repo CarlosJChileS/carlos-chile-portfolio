@@ -73,9 +73,16 @@
    library()
  },{rootMargin:'550px'})
  observe.observe(document.querySelector('#work'))
+ let motionLoaded=false
  function apply(view){
    const quick=view!=='manga'
    root.dataset.view=quick?'recruit':'manga'
+   if(!quick&&!motionLoaded){
+     motionLoaded=true
+     const motion=document.createElement('script')
+     motion.src='motion.js'
+     document.body.append(motion)
+   }
    mode.textContent=quick?tr('Manga view','Vista manga'):tr('Recruiter view','Vista reclutador')
    document.querySelector('#cv').href='resume.html?lang='+tr('en','es')+'&view='+root.dataset.view
    chapters.forEach(({anchor,name},index)=>{
@@ -124,5 +131,18 @@
    rustle()
  }
  new MutationObserver(rustle).observe(reader,{childList:true,subtree:true})
- if(es)document.title='Carlos Chile | IA aplicada y desarrollo full-stack'
+ if(es){
+   const title='Carlos Chile | Desarrollador de IA aplicada y full-stack en Ecuador'
+   const description='Portafolio de Carlos Chile, desarrollador en Manta, Ecuador. Conoce su trabajo con Python, FastAPI, .NET y React en RastroSeguro, ExposIA y otros proyectos.'
+   const url=document.querySelector('link[hreflang=es]').href
+   document.title=title
+   document.querySelector('link[rel="canonical"]').href=url
+   document.querySelector('meta[name="description"]').content=description
+   document.querySelector('meta[property="og:title"]').content=title
+   document.querySelector('meta[property="og:description"]').content=description
+   document.querySelector('meta[property="og:url"]').content=url
+   document.querySelector('meta[property="og:locale"]').content='es_EC'
+   document.querySelector('meta[property="og:locale:alternate"]').content='en_US'
+   document.querySelector('.project-directory-link').href='proyectos/index.html'
+ }
 })()

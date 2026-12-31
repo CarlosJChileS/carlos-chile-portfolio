@@ -1,4 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carlos Chile — CV</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carlos Chile | Résumé and Professional Experience</title>
+<link rel="canonical" href="https://carlos-chile-portfolio.vercel.app/resume.html">
+<link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/resume.html">
+<link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/resume.html?lang=es">
+<meta name="description" content="Résumé for Carlos Chile, applied AI and full-stack developer in Manta, Ecuador. Professional experience, technical skills and downloadable CV."><link rel="stylesheet" href="style.css">
 <style>
 body{max-width:850px;padding-bottom:24px;overflow-wrap:anywhere}
 header{height:68px;gap:8px}
@@ -43,6 +47,11 @@ header,article{border-color:#394a60}
 <p>Frontend | JavaScript, TypeScript, React, Next.js, Blazor Server</p>
 <p>Testing &amp; CI/CD | Playwright, pytest, NUnit, Git, Docker, GitHub Actions, Azure</p>
 <p data-es="Idiomas · Español e inglés B1">Languages · Spanish and English B1</p><h2 data-es="Experiencia profesional">Professional experience</h2><div id="jobs"></div><h2 data-es="Proyectos destacados">Selected work</h2><div id="projects"></div><h2 data-es="Formación">Education</h2><p data-es="Ingeniería de Software · Universidad Laica Eloy Alfaro de Manabí · 2023 – actualidad">Software Engineering · Universidad Laica Eloy Alfaro de Manabí · 2023 – present</p><h2 data-es="Certificaciones y formación complementaria">Certifications and training</h2><p>Scrum Foundation Professional Certification (SFPC) | IBM Data Classification (2025)</p><p>Google Cloud (2026) | Deploy Multi-Agent Architectures | Engineer AI Agents with ADK</p></main><script src="content.js"></script><script>document.querySelector("#print-cv").addEventListener("click",()=>window.print())</script><script>
+if(es){
+  document.title='Carlos Chile | CV y experiencia profesional'
+  document.querySelector('link[rel="canonical"]').href=document.querySelector('link[hreflang=es]').href
+  document.querySelector('meta[name="description"]').content='Currículum de Carlos Chile, desarrollador de IA aplicada y full-stack en Manta, Ecuador. Experiencia profesional, competencias y descarga del CV.'
+}
 const refs=['rastroseguro','brecha','exposia']
 document.querySelectorAll('#projects article').forEach((item,i)=>{
   const link=document.createElement('a')

@@ -1,1 +1,147 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://carlos-chile-portfolio.vercel.app/</loc></url><url><loc>https://carlos-chile-portfolio.vercel.app/?lang=es</loc></url><url><loc>https://carlos-chile-portfolio.vercel.app/resume.html</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://carlos-chile-portfolio.vercel.app/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/?lang=es"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/?lang=es</loc>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/?lang=es"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/resume.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/resume.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/resume.html?lang=es"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/resume.html?lang=es</loc>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/resume.html?lang=es"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/resume.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/index.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/index.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/index.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/rastroseguro.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/rastroseguro.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/rastroseguro.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/brecha.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/brecha.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/brecha.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/exposia.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/exposia.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/exposia.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/alertaviva.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/alertaviva.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/alertaviva.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/ilia.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/ilia.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/ilia.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/mcp.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/mcp.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/mcp.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/yapa.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/yapa.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/yapa.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/watchhub.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/watchhub.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/watchhub.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/mediciana.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/mediciana.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/mediciana.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/aristoteles.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/aristoteles.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/aristoteles.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/siap.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/siap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/siap.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/ambiental.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/ambiental.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/ambiental.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/learnpro.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/learnpro.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/learnpro.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/taskmate.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/taskmate.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/taskmate.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/projects/ai-or-real.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/ai-or-real.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/ai-or-real.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/index.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/index.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/index.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/rastroseguro.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/rastroseguro.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/rastroseguro.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/brecha.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/brecha.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/brecha.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/exposia.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/exposia.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/exposia.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/alertaviva.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/alertaviva.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/alertaviva.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/ilia.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/ilia.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/ilia.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/mcp.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/mcp.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/mcp.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/yapa.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/yapa.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/yapa.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/watchhub.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/watchhub.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/watchhub.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/mediciana.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/mediciana.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/mediciana.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/aristoteles.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/aristoteles.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/aristoteles.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/siap.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/siap.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/siap.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/ambiental.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/ambiental.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/ambiental.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/learnpro.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/learnpro.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/learnpro.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/taskmate.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/taskmate.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/taskmate.html"/>
+</url>
+<url><loc>https://carlos-chile-portfolio.vercel.app/proyectos/ai-or-real.html</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://carlos-chile-portfolio.vercel.app/projects/ai-or-real.html"/>
+<xhtml:link rel="alternate" hreflang="es" href="https://carlos-chile-portfolio.vercel.app/proyectos/ai-or-real.html"/>
+</url>
+</urlset>

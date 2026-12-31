@@ -11,3 +11,5 @@ Our Software Engineering thesis explores differences in technology access across
 This repository contains my bilingual portfolio. Open index.html in a browser to view it locally. Project descriptions and translations live in content.js, and coast.js draws the coastal landscape.
 
 [Team contributions](https://carlos-chile-portfolio.vercel.app/#team) · [Résumé](Carlos-Chile-en.pdf) · [CV en español](Carlos-Chile-es.pdf)
+
+Run `node generate-cases.cjs` after editing project data or the English home page to refresh the static case studies, Spanish home page and sitemap.

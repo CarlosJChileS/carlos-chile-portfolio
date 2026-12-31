@@ -72,3 +72,16 @@ const caseStudies = [
     ]
   }
 ]
+
+const chapterIds = ['rastroseguro','brecha','exposia','alertaviva','ilia','mcp','yapa','watchhub','mediciana','aristoteles','siap','ambiental','learnpro','taskmate','ai-or-real']
+const stories = [
+ ['React · TypeScript · FastAPI · Playwright','People needed a way to record expenses by voice when typing was inconvenient.','Registrar gastos por voz facilita el uso del asistente cuando escribir resulta incómodo.'],
+ ['TypeScript · OMDb · Stripe','Viewers needed to resume playback and manage subscriptions in the same service.','Los espectadores necesitaban retomar la reproducción y gestionar sus suscripciones.'],
+ ['TypeScript · LLM','The team needed to distinguish levels of urgency and measure model usage.','El equipo necesitaba distinguir niveles de urgencia y medir el consumo del modelo.'],
+ ['Python · Supabase','People needed to return to earlier conversations about their documents.','Los usuarios necesitaban retomar conversaciones sobre sus documentos.'],
+ ['JavaScript · Tampermonkey','The same forms appeared in different frames, making repetitive data entry difficult.','Los formularios se distribuían en varios marcos, lo que dificultaba la captura repetitiva de datos.'],
+ ['Vue · JavaScript','The dashboard needed a maintainable sign-in flow and separate interface modules.','El panel necesitaba un flujo de acceso fácil de mantener y módulos de interfaz independientes.'],
+ ['React · TypeScript · Supabase · Stripe','Students and administrators needed a shared platform for courses and subscriptions.','Estudiantes y administradores necesitaban gestionar cursos y suscripciones desde la misma plataforma.','I corrected SQL errors and issues flagged by Sonar in the course platform.','Corregí errores de SQL y problemas detectados por Sonar en la plataforma de cursos.'],
+ ['Node.js · Express · PostgreSQL · Docker · Azure','The task manager needed consistent development and deployment environments.','El gestor de tareas necesitaba entornos de desarrollo y despliegue consistentes.','I packaged the services with Docker, improved the database schema and added error logging.','Empaqueté los servicios con Docker, mejoré el esquema de datos y añadí registros de errores.'],
+ ['Python · OpenCV · MediaPipe','A multiplayer image quiz needed to handle ties fairly.','El concurso de imágenes necesitaba resolver empates entre varios participantes.','I updated the image set and changed the results screen to support multiple winners.','Actualicé las imágenes y adapté la pantalla de resultados para admitir varios ganadores.']
+]
