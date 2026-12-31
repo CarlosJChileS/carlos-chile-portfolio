@@ -77,6 +77,12 @@ const chapters=readingOrder.map((key,position)=>{
   const contribution=study?.[1] ?? (story[3]?tr(story[3],story[4]):row.querySelector('p').textContent)
   const links=[...row.querySelectorAll('a')].map(link=>link.outerHTML).join(' ')
   const images=previews.filter(item=>item.name===name)
+  if(id==='rastroseguro'){
+    images.push(
+      {src:'shots/rastro-historial.webp',name:name+' · '+tr('Assistant history (demo)','Historial del asistente (demo)')},
+      {src:'shots/rastro-informe.webp',name:name+' · '+tr('PDF report (demo)','Informe PDF (demo)')}
+    )
+  }
   for(const [file,en,sp] of extraPanels[id]||[]){
     images.push({src:'shots/'+file+'.jpg',name:name+' · '+tr(en,sp)})
   }
@@ -172,6 +178,38 @@ function renderChapter(index,fromEnd=false){
   const chapter=chapters[index]
   opened=index
   const {name,challenge,contribution,tech,images,links}=chapter
+  const professional=document.documentElement.dataset.view==='recruit'
+  reader.classList.toggle('professional-case',professional)
+  if(professional){
+    reader.innerHTML=`
+      <div class="reader-bar">
+        <strong>${tr('Project case study','Caso de proyecto')}</strong>
+        <button class="close-book">${tr('Close','Cerrar')} ×</button>
+      </div>
+      <div class="spread"><div class="case-body">
+        <h2 id="chapter-title">${name}</h2>
+        <div class="case-story">
+          <div><h3>${tr('Challenge','El reto')}</h3><p>${challenge}</p></div>
+          <div><h3>${tr('My contribution','Mi aporte')}</h3><p>${contribution}</p></div>
+        </div>
+        <h3>${tr('Technologies','Tecnologías')}</h3>
+        <div class="stack">${tech.split(' · ').map(t=>`<span>${t}</span>`).join('')}</div>
+        ${chapter.architecture?`<h3>${tr('Architecture','Arquitectura')}</h3><p>${chapter.architecture}</p>`:''}
+        <h3>${tr('Project links','Enlaces del proyecto')}</h3>
+        <div class="sources">${links}</div>
+        <h3>${tr('Screenshots','Capturas')}</h3>
+        <div class="case-gallery">${images.map((img,i)=>`
+          <button class="frame" aria-label="${tr('Enlarge','Ampliar')} · ${img.name}">
+            <img src="${img.src}" alt="" loading="lazy">
+            <span>${i?img.name.split(' · ').pop():tr('Overview','Vista general')} ⤢</span>
+          </button>`).join('')}</div>
+      </div></div>`
+    reader.querySelector('.close-book').onclick=closeChapter
+    reader.querySelectorAll('.frame').forEach((button,i)=>button.onclick=()=>showShot(i,images))
+    if(!reader.open)reader.showModal()
+    reader.querySelector('.close-book').focus({preventScroll:true})
+    return
+  }
   reader.innerHTML=`
     <div class="reader-bar">
       <strong>${chapterWord} ${number(index)} · ${name}</strong>
@@ -218,6 +256,7 @@ function navigateChapter(i,fromEnd=false){
 }
 reader.oncancel=e=>{e.preventDefault();closeChapter()}
 reader.onkeydown=e=>{
+  if(reader.classList.contains('professional-case'))return
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault()
     turnPage(e.key==='ArrowLeft'?-1:1)
@@ -240,7 +279,7 @@ syncChapter()
 let gesture
 reader.addEventListener('touchstart', event => {
   gesture = null
-  if(event.touches.length !== 1 || viewer.open)return
+  if(event.touches.length !== 1 || viewer.open || reader.classList.contains('professional-case'))return
   const {clientX:x,clientY:y}=event.touches[0]
   if(x < 22 || x > innerWidth-22)return
   gesture={x,y}

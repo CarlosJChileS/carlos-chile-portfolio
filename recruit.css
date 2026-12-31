@@ -299,3 +299,26 @@ html[data-view=recruit] #jobs :is(.job-employer,time){font:500 14px/1.35 system-
   [data-view=recruit] .profile-facts dd{margin:0;font-size:14px}
   [data-view=recruit] .viewer>div:last-child{padding-inline:8px;gap:4px}
 }
+.reader.professional-case[open]{grid-template-rows:auto minmax(0,1fr);background:var(--panel);color:var(--ink)}
+.professional-case .reader-bar{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+.professional-case .reader-bar button{color:var(--accent)}
+.reader.professional-case .spread{display:block;background:var(--paper);padding:clamp(18px,4vw,44px) 5%}
+.case-body{max-width:880px;margin:auto}
+.professional-case .case-body h2{
+  font:750 clamp(30px,6vw,56px)/1.08 system-ui,sans-serif;
+  text-transform:none;transform:none;letter-spacing:-.045em;margin:0 0 20px;
+}
+.case-body h3{font:700 18px/1.2 system-ui,sans-serif;text-transform:none;letter-spacing:0;margin:22px 0 8px}
+.case-body p{max-width:70ch;margin:0 0 14px;font-size:16px}
+.case-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.case-story>div{padding:14px 16px;border:1px solid var(--line);background:var(--panel);border-radius:8px}
+.case-story h3{margin-top:0}
+.case-story p{margin-bottom:0}
+.professional-case .sources{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
+.case-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.reader.professional-case .case-gallery .frame{grid-column:auto;border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.reader.professional-case .frame img{height:clamp(118px,25vw,240px);object-fit:contain}
+.professional-case .frame span{position:static;display:block;background:var(--panel);color:var(--ink);font-size:13px;text-transform:none;letter-spacing:0}
+@media(max-width:600px){
+  .case-story{grid-template-columns:1fr}
+}
